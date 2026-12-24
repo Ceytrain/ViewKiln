@@ -1,0 +1,171 @@
+[
+  {"name":"layout_bytes","type":"uint8_t","armM7":1,"win64":1,"xtensa32":1},
+  {
+    "name": "anim_track_capacity",
+    "type": "vk_component_track_t",
+    "armM7": 96,
+    "win64": 128,
+    "xtensa32": 104
+  },
+  {
+    "name": "paint_capacity",
+    "type": "vk_component_paint_entry_t",
+    "armM7": 96,
+    "win64": 104,
+    "xtensa32": 96
+  },
+  {
+    "name": "override_capacity",
+    "type": "vk_gui_node_override_t",
+    "armM7": 44,
+    "win64": 44,
+    "xtensa32": 44
+  },
+  {
+    "name": "text_capacity",
+    "type": "vk_gui_dyn_t",
+    "armM7": 24,
+    "win64": 24,
+    "xtensa32": 24
+  },
+  {
+    "name": "dyn_glyph_capacity",
+    "type": "vk_gui_dyn_glyph_t",
+    "armM7": 8,
+    "win64": 8,
+    "xtensa32": 8
+  },
+  {
+    "name": "scroll_capacity",
+    "type": "vk_component_scroll_t",
+    "armM7": 68,
+    "win64": 68,
+    "xtensa32": 68
+  },
+  {
+    "name": "value_capacity",
+    "type": "vk_component_value_t",
+    "armM7": 16,
+    "win64": 24,
+    "xtensa32": 16
+  },
+  {
+    "name": "repaint_capacity",
+    "type": "vk_gui_rect_t",
+    "armM7": 16,
+    "win64": 16,
+    "xtensa32": 16
+  },
+  {
+    "name": "behavior_node_capacity",
+    "type": "vk_gui_node_ref_t",
+    "armM7": 16,
+    "win64": 24,
+    "xtensa32": 16
+  },
+  {
+    "name": "behavior_state_capacity",
+    "type": "int32_t",
+    "armM7": 4,
+    "win64": 4,
+    "xtensa32": 4
+  },
+  {
+    "name": "anim_binding_capacity",
+    "type": "vk_component_binding_state_t",
+    "armM7": 2,
+    "win64": 2,
+    "xtensa32": 2
+  },
+  {
+    "name": "dyn_node_capacity",
+    "type": "vk_gui_dyn_node_t",
+    "armM7": 76,
+    "win64": 76,
+    "xtensa32": 76
+  },
+  {
+    "name": "range_capacity",
+    "type": "vk_component_range_t",
+    "armM7": 44,
+    "win64": 44,
+    "xtensa32": 44
+  },
+  {
+    "name": "text_edit_capacity",
+    "type": "vk_component_text_edit_t",
+    "armM7": 68,
+    "win64": 72,
+    "xtensa32": 68
+  },
+  {
+    "name": "text_bytes",
+    "type": "uint8_t",
+    "armM7": 1,
+    "win64": 1,
+    "xtensa32": 1
+  },
+  {
+    "name": "text_scratch_bytes",
+    "type": "uint8_t",
+    "armM7": 1,
+    "win64": 1,
+    "xtensa32": 1
+  },
+  {
+    "name": "overlay_capacity",
+    "type": "vk_component_overlay_t",
+    "armM7": 8,
+    "win64": 8,
+    "xtensa32": 8
+  },
+  {
+    "name": "timer_capacity",
+    "type": "vk_component_timer_t",
+    "armM7": 16,
+    "win64": 16,
+    "xtensa32": 16
+  },
+  {
+    "name": "series_count",
+    "type": "vk_series_t",
+    "armM7": 20,
+    "win64": 24,
+    "xtensa32": 20
+  },
+  {
+    "name": "sample_count",
+    "type": "vk_sample_t",
+    "armM7": 8,
+    "win64": 8,
+    "xtensa32": 8
+  },
+  {
+    "name": "chart_capacity",
+    "type": "vk_component_chart_t",
+    "armM7": 40,
+    "win64": 48,
+    "xtensa32": 40
+  },
+  {
+    "name": "chart_sample_capacity",
+    "type": "int16_t",
+    "armM7": 2,
+    "win64": 2,
+    "xtensa32": 2
+  },
+  {
+    "name": "asset_capacity",
+    "type": "vk_gui_asset_override_t",
+    "armM7": 40,
+    "win64": 56,
+    "xtensa32": 40
+  },
+  {
+    "name": "state_capacity",
+    "type": "uint8_t",
+    "armM7": 1,
+    "win64": 1,
+    "xtensa32": 1
+  }
+]

@@ -1,0 +1,12 @@
+[submodule "runtime"]
+	path = runtime
+	url = ../ViewKiln-Runtime.git
+[submodule "ports"]
+	path = ports
+	url = ../ViewKiln-Ports.git
+[submodule "skills"]
+	path = skills
+	url = ../ViewKiln-Skills.git
+[submodule "demos"]
+	path = demos
+	url = ../ViewKiln-Demos.git

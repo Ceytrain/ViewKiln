@@ -1,0 +1,52 @@
+{
+  "maxDurationMs": 2147483647,
+  "properties": [
+    {"id": 0, "name": "OFFSET_X", "ts": "offsetX", "css": null, "kind": "scalar", "min": -32768, "max": 32767, "storage": "geometry"},
+    {"id": 1, "name": "OFFSET_Y", "ts": "offsetY", "css": null, "kind": "scalar", "min": -32768, "max": 32767, "storage": "geometry"},
+    {"id": 2, "name": "WIDTH", "ts": "width", "css": "width", "kind": "scalar", "min": 0, "max": 1073741823, "storage": "geometry"},
+    {"id": 3, "name": "RADIUS_TOP_LEFT", "ts": "topLeftRadius", "css": "border-top-left-radius", "kind": "scalar", "min": 0, "max": 65535, "storage": "paint"},
+    {"id": 4, "name": "RADIUS_TOP_RIGHT", "ts": "topRightRadius", "css": "border-top-right-radius", "kind": "scalar", "min": 0, "max": 65535, "storage": "paint"},
+    {"id": 5, "name": "RADIUS_BOTTOM_RIGHT", "ts": "bottomRightRadius", "css": "border-bottom-right-radius", "kind": "scalar", "min": 0, "max": 65535, "storage": "paint"},
+    {"id": 6, "name": "RADIUS_BOTTOM_LEFT", "ts": "bottomLeftRadius", "css": "border-bottom-left-radius", "kind": "scalar", "min": 0, "max": 65535, "storage": "paint"},
+    {"id": 7, "name": "SHADOW_X", "ts": "shadowX", "css": null, "kind": "scalar", "min": -32768, "max": 32767, "storage": "paint"},
+    {"id": 8, "name": "SHADOW_Y", "ts": "shadowY", "css": null, "kind": "scalar", "min": -32768, "max": 32767, "storage": "paint"},
+    {"id": 9, "name": "SHADOW_SPREAD", "ts": "shadowSpread", "css": null, "kind": "scalar", "min": -32768, "max": 32767, "storage": "paint"},
+    {"id": 10, "name": "SHADOW_SOFTNESS", "ts": "shadowSoftness", "css": null, "kind": "scalar", "min": 0, "max": 65535, "storage": "paint"},
+    {"id": 11, "name": "SHADOW_OPACITY", "ts": "shadowOpacity", "css": null, "kind": "scalar", "min": 0, "max": 255, "storage": "paint"},
+    {"id": 12, "name": "BACKDROP_BLUR", "ts": "backdropBlur", "css": "backdrop-filter", "kind": "scalar", "min": 0, "max": 65535, "storage": "paint"},
+    {"id": 13, "name": "SHADOW_RED", "ts": "shadowRed", "css": null, "kind": "scalar", "min": 0, "max": 255, "storage": "paint"},
+    {"id": 14, "name": "SHADOW_GREEN", "ts": "shadowGreen", "css": null, "kind": "scalar", "min": 0, "max": 255, "storage": "paint"},
+    {"id": 15, "name": "SHADOW_BLUE", "ts": "shadowBlue", "css": null, "kind": "scalar", "min": 0, "max": 255, "storage": "paint"},
+    {"id": 16, "name": "BG_COLOR", "ts": "backgroundColor", "css": "background-color", "kind": "color", "min": -2147483648, "max": 2147483647, "storage": "paint"},
+    {"id": 17, "name": "BORDER_COLOR", "ts": "borderColor", "css": "border-color", "kind": "color", "min": -2147483648, "max": 2147483647, "storage": "paint"},
+    {"id": 18, "name": "TEXT_COLOR", "ts": "textColor", "css": "color", "kind": "color", "min": -2147483648, "max": 2147483647, "storage": "paint"},
+    {"id": 19, "name": "OPACITY", "ts": "opacity", "css": "opacity", "kind": "scalar", "min": 0, "max": 255, "storage": "paint"},
+    {"id": 20, "name": "SCALE_X", "ts": "scaleX", "css": null, "kind": "scalar", "min": 0, "max": 4096, "storage": "paint"},
+    {"id": 21, "name": "SCALE_Y", "ts": "scaleY", "css": null, "kind": "scalar", "min": 0, "max": 4096, "storage": "paint"},
+    {"id": 22, "name": "ROTATE", "ts": "rotate", "css": null, "kind": "scalar", "min": -36000, "max": 36000, "storage": "paint"},
+    {"id": 23, "name": "BG_COLOR_2", "ts": "backgroundColor2", "css": null, "kind": "color", "min": -2147483648, "max": 2147483647, "storage": "paint"},
+    {"id": 24, "name": "GRAD_ANGLE", "ts": "gradientAngle", "css": null, "kind": "scalar", "min": -36000, "max": 36000, "storage": "paint"},
+    {"id": 25, "name": "BORDER_COLOR_2", "ts": "borderColor2", "css": null, "kind": "color", "min": -2147483648, "max": 2147483647, "storage": "paint"},
+    {"id": 26, "name": "BORDER_GRAD_ANGLE", "ts": "borderGradientAngle", "css": null, "kind": "scalar", "min": -36000, "max": 36000, "storage": "paint"},
+    {"id": 27, "name": "HEIGHT", "ts": "height", "css": "height", "kind": "scalar", "min": 0, "max": 1073741823, "storage": "geometry"},
+    {"id": 28, "name": "ARC_START", "ts": "arcStart", "css": null, "kind": "scalar", "min": -3600, "max": 3600, "storage": "paint"},
+    {"id": 29, "name": "ARC_SWEEP", "ts": "arcSweep", "css": null, "kind": "scalar", "min": -3600, "max": 3600, "storage": "paint"},
+    {"id": 30, "name": "ARC_WIDTH", "ts": "arcWidth", "css": null, "kind": "scalar", "min": 0, "max": 512, "storage": "paint"},
+    {"id": 31, "name": "HIDDEN", "ts": "hidden", "css": null, "kind": "scalar", "min": 0, "max": 1, "storage": "geometry"},
+    {"id": 32, "name": "ROTATE_X", "ts": "rotateX", "css": null, "kind": "scalar", "min": -36000, "max": 36000, "storage": "paint"},
+    {"id": 33, "name": "ROTATE_Y", "ts": "rotateY", "css": null, "kind": "scalar", "min": -36000, "max": 36000, "storage": "paint"},
+    {"id": 34, "name": "FRAME", "ts": "frame", "css": null, "kind": "scalar", "min": 0, "max": 65535, "storage": "paint", "reserved": true}
+  ],
+  "aliases": {
+    "radius": [
+      "topLeftRadius",
+      "topRightRadius",
+      "bottomRightRadius",
+      "bottomLeftRadius"
+    ],
+    "scale": [
+      "scaleX",
+      "scaleY"
+    ]
+  }
+}

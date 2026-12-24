@@ -1,0 +1,8 @@
+{
+  "jsonStream": {
+    "type": "vk_json_stream_t",
+    "armM7": 344,
+    "xtensa32": 344,
+    "win64": 376
+  }
+}

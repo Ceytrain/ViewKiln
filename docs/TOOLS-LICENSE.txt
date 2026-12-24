@@ -1,0 +1,53 @@
+ViewKiln Tools License 1.0
+Copyright (c) 2026 Ceytrain
+
+Scope
+These terms apply to the proprietary portions of the official ViewKiln CLI,
+compiler, Web frontend and associated development tools delivered with these
+terms, in executable, JavaScript or WebAssembly form ("Tools"). They do not
+grant access to the private source repository. By using the Tools you agree
+to these terms. If you do not agree, do not use the proprietary portions.
+
+Use
+You may use the distributed version worldwide, royalty-free, for personal,
+educational and commercial development, including products and services for
+clients. This includes local and offline use, copies for backup, installation
+and internal mirrors, and builds by your staff, contractors, agents and CI
+providers acting on your behalf. You may use third-party software to invoke
+a user's own installation. Package registries and their delivery networks may
+serve unmodified official packages as authorized by the publisher.
+
+This grant continues for the version you received while you comply with these
+terms. It does not require a subscription, activation, shipment reporting or
+fees per build, application or device. Updates, hosting and support are not
+promised.
+
+Outputs
+You retain your rights in your projects. You may use, modify, distribute and
+sell your applications, generated packages, C headers and firmware, including
+closed-source products. We grant the same rights, without royalties, in any
+original ViewKiln output glue incorporated by the Tools into those artifacts.
+This does not authorize shipping the Tools themselves as part of an output.
+Observe the separate licenses of any included code, fonts and other assets.
+
+Separate permission
+Except as permitted above, you need separate written permission from the
+rights holder to copy, modify, redistribute, sublicense, resell, rebrand or
+bundle the proprietary Tools, or to offer their build functionality to third
+parties as a hosted development or compilation service. Using the Tools to
+deliver a finished application to a client is permitted. All rights not
+expressly granted are reserved, subject to applicable law.
+
+Exclusions
+These terms do not restrict independent implementations, prior grants, or
+rights under separate licenses. Original ViewKiln Runtime, Ports, schemas,
+project templates, Demos and Skills are available under MIT. Keep their
+applicable notices. Other components remain under their respective licenses.
+See the accompanying license files and third-party notices. No brand rights
+or official endorsement are granted.
+
+Warranty
+To the extent permitted by law, the Tools are supplied as is, without warranty
+of any kind, including merchantability, fitness for a particular purpose and
+noninfringement. To the same extent, the authors and copyright holders are
+not liable for claims, damages or other liability arising from the Tools.

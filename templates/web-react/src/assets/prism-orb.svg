@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 162" width="212" height="162" fill="none">
+  <defs>
+    <radialGradient id="orbHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.42" />
+      <stop offset="55%" stop-color="#818cf8" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ringOuter" x1="34" y1="16" x2="178" y2="146" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
+      <stop offset="48%" stop-color="#38bdf8" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#f472b6" stop-opacity="0.55" />
+    </linearGradient>
+    <linearGradient id="ringInner" x1="60" y1="32" x2="152" y2="130" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#fb7185" stop-opacity="0.7" />
+    </linearGradient>
+    <radialGradient id="sphereGlass" cx="34%" cy="28%" r="68%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
+      <stop offset="28%" stop-color="#bae6fd" stop-opacity="0.86" />
+      <stop offset="68%" stop-color="#6366f1" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#312e81" stop-opacity="0.92" />
+    </radialGradient>
+    <radialGradient id="satCoral" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#fff1f2" />
+      <stop offset="45%" stop-color="#fb7185" />
+      <stop offset="100%" stop-color="#be123c" />
+    </radialGradient>
+    <radialGradient id="satCyan" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ecfeff" />
+      <stop offset="45%" stop-color="#22d3ee" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="106" cy="81" rx="92" ry="70" fill="url(#orbHalo)" />
+
+  <!-- Tilted spatial orbital glass rings -->
+  <ellipse
+    cx="106"
+    cy="81"
+    rx="74"
+    ry="34"
+    transform="rotate(-22 106 81)"
+    stroke="url(#ringOuter)"
+    stroke-width="2.2"
+  />
+  <ellipse
+    cx="106"
+    cy="81"
+    rx="56"
+    ry="24"
+    transform="rotate(24 106 81)"
+    stroke="url(#ringInner)"
+    stroke-width="1.8"
+  />
+
+  <!-- Central luminous liquid-glass sphere -->
+  <circle cx="106" cy="81" r="36" fill="url(#sphereGlass)" />
+  <circle cx="106" cy="81" r="35.2" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.5" />
+
+  <!-- Specular glass crescent highlight -->
+  <ellipse cx="94" cy="65" rx="13" ry="7.5" transform="rotate(-26 94 65)" fill="#ffffff" fill-opacity="0.58" />
+  <circle cx="122" cy="98" r="5" fill="#fbcfe8" fill-opacity="0.42" />
+
+  <!-- Floating satellite glass droplets -->
+  <circle cx="164" cy="56" r="10.5" fill="url(#satCoral)" />
+  <circle cx="161" cy="52" r="2.8" fill="#ffffff" fill-opacity="0.72" />
+
+  <circle cx="48" cy="102" r="8.5" fill="url(#satCyan)" />
+  <circle cx="46" cy="99" r="2.2" fill="#ffffff" fill-opacity="0.72" />
+</svg>

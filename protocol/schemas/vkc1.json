@@ -1,0 +1,50 @@
+{
+  "format": "VKC1",
+  "magic": "VKC1",
+  "magicU32": 826493782,
+  "version": 1,
+  "headerSize": 16,
+  "recordSize": 40,
+  "limits": { "maxRecords": 4096 },
+  "eventKindChangeMask": 1073741824,
+  "kinds": [
+    { "id": 1, "name": "RANGE", "description": "Continuous integer range control (slider / knob)" },
+    { "id": 2, "name": "TEXT_EDIT", "description": "Bounded text. init_val=0 uses legacy byte limit. Otherwise low 16 bits count consecutive strings starting at min_val (first is default), high 15 bits give preview slot plus one or zero. max_val counts UTF-16 units. Storage is supplied by the UIB text plan." },
+    { "id": 3, "name": "SCROLL_SNAP", "description": "Scroll container snap grid" },
+    { "id": 4, "name": "CHART", "description": "Chart geometry" },
+    { "id": 5, "name": "NUMBER_LABEL", "description": "min_val and max_val reference prefix and suffix strings. flags bit 0 formats integer seconds as M:SS; bit 1 zero-pads integers to at least 2 digits. Otherwise step is i32 decimal scale in digits and init_val is the minimum number of fractional digits." },
+    { "id": 6, "name": "CHOICE_LABEL", "description": "min_val and max_val reference the strings for zero and nonzero values." },
+    { "id": 7, "name": "INIT_DISABLED", "description": "Disable track_node on mount, keeping it eligible for later state changes." },
+    { "id": 8, "name": "VALUE_PATH", "description": "Segment (x0,y0,x1,y1) following RANGE. No target means inverse input, otherwise output offset. First inverse flags hold maximum pointer distance in px, zero for unlimited. value_slot counts remaining segments including this one." },
+    { "id": 9, "name": "VALUE_SIZE", "description": "Output extent (w0,h0,w1,h1) for the target in fill_node." },
+    { "id": 10, "name": "VALUE_FOLLOW", "description": "Reuse the input path with an additive offset (x,y,0,0)." },
+    { "id": 11, "name": "SERIES", "description": "Prefix table. value_slot is typed sample hash, min_val is peak text slot or -1, max_val is lifetime ms, step is capacity." },
+    { "id": 12, "name": "SERIES_VIEW", "description": "Chart geometry borrowing the history indexed by value_slot in the SERIES prefix." },
+    { "id": 13, "name": "COLLECTION", "description": "Source hash, key field hash (min), binding count (max), capacity (step), predicate count (init). Rows, predicates, then outputs." },
+    { "id": 14, "name": "COLLECTION_ROW", "description": "track_node is the subtree root for zero-based row value_slot." },
+    { "id": 15, "name": "COLLECTION_FIELD", "description": "Text slot, field hash (min), row (step), flags 0 integer, 1 text, 2 visible count, 3 omitted count. Predicate flags 4 UTF-8 includes and 5 checked minimum use track_node as input, value_slot as field hash and min as threshold. Flag 4 optionally matches a second field (init) with OR. Flag 6 shows the empty state. Flag 7 reports the matching row count, while flag 2 counts input rows." },
+    { "id": 16, "name": "DEVICE_SOURCE", "description": "Required source. flags 0 property or 1 event, value_slot path hash, min_val typed sample or event hash, max_val absence hash, step legacy slot UID." }
+  ],
+  "rangeFlags": [
+    { "bit": 0, "name": "VERTICAL", "description": "Bottom-to-top vertical orientation (default 0 = left-to-right horizontal)" },
+    { "bit": 1, "name": "INVERTED", "description": "Invert progress direction (right-to-left or top-to-bottom)" }
+  ],
+  "headerFields": [
+    { "name": "magic", "type": "u32", "offset": 0 },
+    { "name": "version", "type": "u32", "offset": 4 },
+    { "name": "count", "type": "u32", "offset": 8 },
+    { "name": "flags", "type": "u32", "offset": 12 }
+  ],
+  "recordFields": [
+    { "name": "kind", "type": "u32", "offset": 0 },
+    { "name": "flags", "type": "u32", "offset": 4 },
+    { "name": "track_node", "type": "u32", "offset": 8 },
+    { "name": "fill_node", "type": "u32", "offset": 12 },
+    { "name": "thumb_node", "type": "u32", "offset": 16 },
+    { "name": "value_slot", "type": "u32", "offset": 20 },
+    { "name": "min_val", "type": "i32", "offset": 24 },
+    { "name": "max_val", "type": "i32", "offset": 28 },
+    { "name": "step", "type": "i32", "offset": 32 },
+    { "name": "init_val", "type": "i32", "offset": 36 }
+  ]
+}

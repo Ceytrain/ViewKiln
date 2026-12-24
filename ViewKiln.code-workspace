@@ -1,0 +1,22 @@
+{
+  "folders": [
+    {
+      "path": "runtime"
+    },
+    {
+      "path": "ports"
+    },
+    {
+      "path": "demos"
+    },
+    {
+      "path": "skills"
+    },
+    {
+      "path": "docs"
+    },
+    {
+      "path": "tools"
+    }
+  ]
+}

@@ -1,0 +1,469 @@
+{
+  "magic": "VKU1",
+  "magicU32": 827673430,
+  "byteOrder": "little",
+  "version": {
+    "major": 0,
+    "minor": 4,
+    "encoded": 4
+  },
+  "headerSize": 136,
+  "sectionCount": 9,
+  "limits": {
+    "maxNodes": 4096,
+    "none32": 4294967295
+  },
+  "sections": [
+    {"id": 0, "name": "STRINGS", "label": "strings", "cName": "VK_GUI_SEC_STRINGS", "layer": "core"},
+    {"id": 1, "name": "ASSETS", "label": "assets", "cName": "VK_GUI_SEC_ASSETS", "layer": "core"},
+    {"id": 2, "name": "GLYPHS", "label": "glyphs", "cName": "VK_GUI_SEC_GLYPHS", "layer": "core"},
+    {"id": 3, "name": "RUNS", "label": "runs", "cName": "VK_GUI_SEC_RUNS", "layer": "core"},
+    {"id": 4, "name": "NODES", "label": "nodes", "cName": "VK_GUI_SEC_NODES", "layer": "core"},
+    {"id": 5, "name": "VISUALS", "label": "visuals", "cName": "VK_GUI_SEC_VISUALS", "layer": "core"},
+    {"id": 6, "name": "HITS", "label": "hits", "cName": "VK_GUI_SEC_HITS", "layer": "core"},
+    {"id": 7, "name": "SCREENS", "label": "screens", "cName": "VK_COMPONENT_SEC_SCREENS", "layer": "policy"},
+    {"id": 8, "name": "STATES", "label": "states", "cName": "VK_COMPONENT_SEC_STATES", "layer": "policy"}
+  ],
+  "structSizes": {
+    "vk_gui_viewport_header_t": 8,
+    "vk_gui_viewport_band_t": 4,
+    "vk_gui_viewport_rule_t": 12,
+    "vk_gui_viewport_choice_t": 8,
+    "vk_gui_layout_box_t": 12,
+    "vk_gui_blob_header_t": 136,
+    "vk_gui_str_t": 8,
+    "vk_gui_asset_t": 36,
+    "vk_gui_glyph_t": 14,
+    "vk_gui_glyph_run_t": 6,
+    "vk_gui_node_t": 52,
+    "vk_gui_visual_t": 44,
+    "vk_gui_hit_t": 24,
+    "vk_component_screen_t": 8,
+    "vk_component_state_rec_t": 20,
+    "vk_gui_geom3d_header_t": 12,
+    "vk_gui_anchor_pose_t": 4,
+    "vk_gui_uv_surface_t": 8,
+    "vk_gui_uv_span_t": 6,
+    "vk_gui_color_span_t": 8,
+    "vk_gui_pass_grid_t": 12,
+    "vk_gui_uv_sample_t": 4,
+    "vk_gui_geom3d_vertex_t": 6,
+    "vk_gui_geom3d_primitive_t": 12,
+    "vk_gui_anchor_3d_t": 10
+  },
+  "records": {
+    "viewport_header": {"cType":"vk_gui_viewport_header_t","rustType":"ViewportHeader","size":8,"fields":[{"name":"min_w","type":"u16","offset":0},{"name":"max_w","type":"u16","offset":2},{"name":"min_h","type":"u16","offset":4},{"name":"max_h","type":"u16","offset":6}]},
+    "viewport_band": {"cType":"vk_gui_viewport_band_t","rustType":"ViewportBand","size":4,"fields":[{"name":"end_width","type":"u16","offset":0},{"name":"count","type":"u16","offset":2}]},
+    "layout_box": {"cType":"vk_gui_layout_box_t","rustType":"LayoutBox","description":"Per-instance workspace, not serialized. Geometry and selected text slice only.","size":12,"fields":[{"name":"x","type":"i16","offset":0},{"name":"y","type":"i16","offset":2},{"name":"w","type":"i16","offset":4},{"name":"h","type":"i16","offset":6},{"name":"first","type":"u16","offset":8},{"name":"count","type":"u16","offset":10}]},
+    "viewport_choice": {"cType":"vk_gui_viewport_choice_t","rustType":"ViewportChoice","description":"Optional trailing records after all bands. Sorted by node then inclusive width end, covering the entire viewport width for each listed node. Selects a slice of the shared glyph runs.","size":8,"fields":[{"name":"node","type":"u16","offset":0},{"name":"end_width","type":"u16","offset":2},{"name":"first","type":"u16","offset":4},{"name":"count","type":"u16","offset":6}]},
+    "viewport_rule": {"description":"The high bit of end swaps the input axis. An entire difference rule uses divisor zero, phase VIEWPORT_DIFFERENCE and the raw base and step words as earlier geometry slot indices, with end equal to the band end. The difference is saturated to [0,32767].","cType":"vk_gui_viewport_rule_t","rustType":"ViewportRule","size":12,"fields":[{"name":"slot","type":"u16","offset":0},{"name":"end","type":"u16","offset":2},{"name":"base","type":"i16","offset":4},{"name":"step","type":"i16","offset":6},{"name":"divisor","type":"u16","offset":8},{"name":"phase","type":"u16","offset":10}]},
+    "header": {
+      "cType": "vk_gui_blob_header_t",
+      "size": 136,
+      "fields": [
+        {"name": "magic", "type": "u32", "offset": 0},
+        {"name": "version", "type": "u32", "offset": 4},
+        {"name": "header_size", "type": "u32", "offset": 8},
+        {"name": "total_size", "type": "u32", "offset": 12},
+        {"name": "crc32", "type": "u32", "offset": 16},
+        {"name": "flags", "type": "u32", "offset": 20, "description": "Zero for fixed layout, else aligned offset of viewport_header before the text plan. Bands cover increasing inclusive width intervals. Rules are ordered by slot (node xywh, then glyph xy), then inclusive axis end. Value is base + floor((step * distance from span start + phase) / divisor)."},
+        {"name": "screen_w", "type": "u32", "offset": 24},
+        {"name": "screen_h", "type": "u32", "offset": 28},
+        {"name": "color_format", "type": "u32", "offset": 32},
+        {"name": "node_count", "type": "u32", "offset": 36},
+        {"name": "visual_count", "type": "u32", "offset": 40},
+        {"name": "asset_count", "type": "u32", "offset": 44},
+        {"name": "glyph_run_count", "type": "u32", "offset": 48},
+        {"name": "hit_count", "type": "u32", "offset": 52},
+        {"name": "string_size", "type": "u32", "offset": 56},
+        {"name": "sec", "type": "sec_entry[9]", "offset": 60, "count": 9, "stride": 8},
+        {"name": "reserved", "type": "u32", "offset": 132, "description": "Text plan offset or zero. Four u32 values (glyphs, UTF8 bytes, shared scratch bytes, slots), then sorted u32 triples (slot, glyph start, glyph capacity)."}
+      ]
+    },
+    "str": {
+      "cType": "vk_gui_str_t",
+      "size": 8,
+      "fields": [
+        {"name": "off", "type": "u32", "offset": 0},
+        {"name": "len", "type": "u32", "offset": 4}
+      ]
+    },
+    "asset": {
+      "cType": "vk_gui_asset_t",
+      "size": 36,
+      "fields": [
+        {"name": "type", "type": "u32", "offset": 0},
+        {"name": "flags", "type": "u32", "offset": 4},
+        {"name": "w", "type": "u32", "offset": 8},
+        {"name": "h", "type": "u32", "offset": 12},
+        {"name": "stride", "type": "u32", "offset": 16},
+        {"name": "data_off", "type": "u32", "offset": 20},
+        {"name": "data_size", "type": "u32", "offset": 24},
+        {"name": "aux_off", "type": "u32", "offset": 28},
+        {"name": "aux_size", "type": "u32", "offset": 32}
+      ]
+    },
+    "glyph": {
+      "cType": "vk_gui_glyph_t",
+      "size": 14,
+      "packed": true,
+      "fields": [
+        {"name": "codepoint", "type": "u32", "offset": 0},
+        {"name": "bitmap_off", "type": "u32", "offset": 4},
+        {"name": "w", "type": "u8", "offset": 8},
+        {"name": "h", "type": "u8", "offset": 9},
+        {"name": "bearing_x", "type": "i8", "offset": 10},
+        {"name": "bearing_y", "type": "i8", "offset": 11},
+        {"name": "advance", "type": "u16", "offset": 12}
+      ]
+    },
+    "glyphRun": {
+      "cType": "vk_gui_glyph_run_t",
+      "size": 6,
+      "packed": true,
+      "fields": [
+        {"name": "glyph", "type": "u16", "offset": 0},
+        {"name": "x", "type": "i16", "offset": 2},
+        {"name": "y", "type": "i16", "offset": 4}
+      ]
+    },
+    "node": {
+      "cType": "vk_gui_node_t",
+      "size": 52,
+      "fields": [
+        {"name": "type", "type": "u32", "offset": 0},
+        {"name": "flags", "type": "u32", "offset": 4},
+        {"name": "x", "type": "i32", "offset": 8},
+        {"name": "y", "type": "i32", "offset": 12},
+        {"name": "w", "type": "u32", "offset": 16},
+        {"name": "h", "type": "u32", "offset": 20},
+        {"name": "state_off", "type": "u32", "offset": 24},
+        {"name": "subtree", "type": "u32", "offset": 28},
+        {"name": "visual", "type": "u32", "offset": 32},
+        {"name": "text", "type": "u32", "offset": 36},
+        {"name": "glyph_run", "type": "u32", "offset": 40},
+        {"name": "glyph_count", "type": "u32", "offset": 44},
+        {"name": "user_id", "type": "u32", "offset": 48}
+      ]
+    },
+    "visual": {
+      "cType": "vk_gui_visual_t",
+      "size": 44,
+      "fields": [
+        {"name": "type", "type": "u32", "offset": 0},
+        {"name": "flags", "type": "u32", "offset": 4},
+        {"name": "opa", "type": "u32", "offset": 8},
+        {"name": "bg_color", "type": "u32", "offset": 12},
+        {"name": "bg_asset", "type": "u32", "offset": 16},
+        {"name": "border_color", "type": "u32", "offset": 20},
+        {"name": "border_w", "type": "u32", "offset": 24},
+        {"name": "border_asset", "type": "u32", "offset": 28},
+        {"name": "text_color", "type": "u32", "offset": 32},
+        {"name": "font", "type": "u32", "offset": 36},
+        {"name": "text_align", "type": "u32", "offset": 40}
+      ]
+    },
+    "hit": {
+      "cType": "vk_gui_hit_t",
+      "size": 24,
+      "fields": [
+        {"name": "node", "type": "u32", "offset": 0},
+        {"name": "x", "type": "i32", "offset": 4},
+        {"name": "y", "type": "i32", "offset": 8},
+        {"name": "w", "type": "u32", "offset": 12},
+        {"name": "h", "type": "u32", "offset": 16},
+        {"name": "order", "type": "u32", "offset": 20}
+      ]
+    },
+    "screen": {
+      "cType": "vk_component_screen_t",
+      "size": 8,
+      "fields": [
+        {"name": "first", "type": "u32", "offset": 0},
+        {"name": "count", "type": "u32", "offset": 4}
+      ]
+    },
+    "geom3dHeader": {
+      "cType": "vk_gui_geom3d_header_t",
+      "rustType": "Geom3dHeader",
+      "size": 12,
+      "fields": [
+        {"name": "version", "type": "u16", "offset": 0},
+        {"name": "vertex_count", "type": "u16", "offset": 2},
+        {"name": "primitive_count", "type": "u16", "offset": 4},
+        {"name": "palette_count", "type": "u16", "offset": 6},
+        {"name": "anchor_count", "type": "u16", "offset": 8},
+        {"name": "phase_count", "type": "u16", "offset": 10}
+      ]
+    },
+    "anchorPose": {
+      "cType": "vk_gui_anchor_pose_t",
+      "rustType": "AnchorPose",
+      "size": 4,
+      "fields": [
+        {"name": "dx", "type": "i8", "offset": 0},
+        {"name": "dy", "type": "i8", "offset": 1},
+        {"name": "opacity", "type": "u8", "offset": 2},
+        {"name": "blur", "type": "u8", "offset": 3}
+      ]
+    },
+    "passGrid": {
+      "cType": "vk_gui_pass_grid_t",
+      "rustType": "PassGrid",
+      "size": 12,
+      "fields": [
+        {"name": "width", "type": "u16", "offset": 0},
+        {"name": "height", "type": "u16", "offset": 2},
+        {"name": "tiles", "type": "u16", "offset": 4},
+        {"name": "filters", "type": "u16", "offset": 6},
+        {"name": "views", "type": "u16", "offset": 8},
+        {"name": "scale", "type": "u16", "offset": 10}
+      ]
+    },
+    "colorSpan": {
+      "cType": "vk_gui_color_span_t",
+      "rustType": "ColorSpan",
+      "size": 8,
+      "fields": [
+        {"name": "x", "type": "u16", "offset": 0},
+        {"name": "y", "type": "u16", "offset": 2},
+        {"name": "count", "type": "u16", "offset": 4},
+        {"name": "color_index", "type": "u16", "offset": 6}
+      ]
+    },
+    "uvSurface": {
+      "cType": "vk_gui_uv_surface_t",
+      "rustType": "UvSurface",
+      "size": 8,
+      "fields": [
+        {"name": "width", "type": "u16", "offset": 0},
+        {"name": "height", "type": "u16", "offset": 2},
+        {"name": "span_count", "type": "u16", "offset": 4},
+        {"name": "sample_count", "type": "u16", "offset": 6}
+      ]
+    },
+    "uvSpan": {
+      "cType": "vk_gui_uv_span_t",
+      "rustType": "UvSpan",
+      "size": 6,
+      "fields": [
+        {"name": "x", "type": "u16", "offset": 0},
+        {"name": "y", "type": "u16", "offset": 2},
+        {"name": "count", "type": "u16", "offset": 4}
+      ]
+    },
+    "uvSample": {
+      "cType": "vk_gui_uv_sample_t",
+      "rustType": "UvSample",
+      "size": 4,
+      "fields": [
+        {"name": "u", "type": "u16", "offset": 0},
+        {"name": "v", "type": "u8", "offset": 2},
+        {"name": "coverage", "type": "u8", "offset": 3}
+      ]
+    },
+    "geom3dVertex": {
+      "cType": "vk_gui_geom3d_vertex_t",
+      "rustType": "Geom3dVertex",
+      "size": 6,
+      "fields": [
+        {"name": "x", "type": "i16", "offset": 0},
+        {"name": "y", "type": "i16", "offset": 2},
+        {"name": "z", "type": "i16", "offset": 4}
+      ]
+    },
+    "geom3dPrimitive": {
+      "cType": "vk_gui_geom3d_primitive_t",
+      "rustType": "Geom3dPrimitive",
+      "size": 12,
+      "fields": [
+        {"name": "kind", "type": "u8", "offset": 0},
+        {"name": "color_index", "type": "u8", "offset": 1},
+        {"name": "a", "type": "u16", "offset": 2},
+        {"name": "b", "type": "u16", "offset": 4},
+        {"name": "c", "type": "u16", "offset": 6},
+        {"name": "size", "type": "u16", "offset": 8},
+        {"name": "highlight", "type": "u8", "offset": 10},
+        {"name": "shadow", "type": "u8", "offset": 11}
+      ]
+    },
+    "anchor3d": {
+      "cType": "vk_gui_anchor_3d_t",
+      "rustType": "Anchor3d",
+      "size": 10,
+      "fields": [
+        {"name": "node_delta", "type": "u16", "offset": 0},
+        {"name": "x", "type": "i16", "offset": 2},
+        {"name": "y", "type": "i16", "offset": 4},
+        {"name": "z", "type": "i16", "offset": 6},
+        {"name": "flags", "type": "u16", "offset": 8}
+      ]
+    },
+    "stateRec": {
+      "cType": "vk_component_state_rec_t",
+      "size": 20,
+      "fields": [
+        {"name": "v", "type": "u32[5]", "offset": 0, "count": 5}
+      ]
+    }
+  },
+  "enums": {
+    "motion": {"MOTION_BEZIER_Q27":49532,"MOTION_PAUSE_WHEN":256,"MOTION_RUN_WHEN":512,"MOTION_CANCEL_WHEN":1024,"MOTION_INPUTS":536870912,"MOTION_LINEAR_STOP":1073741824,"MOTION_INPUT_BYTES":12},
+    "viewport": {"VIEWPORT_SWAP":32768,"VIEWPORT_DIFFERENCE":65535,"VIEWPORT_MOTION":1073741824},
+    "assetType": {
+      "ASSET_MASK_A8": 0,
+      "ASSET_IMAGE_BGRA8888": 1,
+      "ASSET_FONT": 2,
+      "ASSET_NINEPATCH": 3,
+      "ASSET_NINEPATCH_RING": 4,
+      "ASSET_GRADIENT": 5,
+      "ASSET_SPRITE_SEQ": 6,
+      "ASSET_GEOM3D": 7
+    },
+    "assetFlags": {
+      "ASSET_FMT_MASK": 15,
+      "ASSET_FLAG_EXTERNAL": 16,
+      "ASSET_FLAG_PREMULTIPLIED": 32
+    },
+    "imageFormat": {
+      "IMG_FMT_BGRA8888": 0,
+      "IMG_FMT_RGB565": 1,
+      "IMG_FMT_RGB565A8": 2,
+      "IMG_FMT_INDEXED8": 3,
+      "IMG_FMT_INDEXED4": 4,
+      "IMG_FMT_JPEG": 5,
+      "IMG_FMT_PNG": 6,
+      "IMG_FMT_QOI": 7
+    },
+    "maskFormat": {
+      "MASK_FMT_A8": 0,
+      "MASK_FMT_A4": 1,
+      "MASK_FMT_A1": 2
+    },
+    "nodeType": {
+      "NODE_VIEW": 0,
+      "NODE_LABEL": 1,
+      "NODE_BUTTON": 2,
+      "NODE_IMAGE": 3
+    },
+    "visualType": {
+      "VIS_SOLID": 0,
+      "VIS_MASK": 1,
+      "VIS_IMAGE": 2,
+      "VIS_NINEPATCH": 3,
+      "VIS_GRADIENT": 4,
+      "VIS_GEOM3D": 5
+    },
+    "geometry3d": {
+      "GEOM3D_VERSION": 1,
+      "GEOM3D_PHASE_VERSION": 2,
+      "GEOM3D_UV_VERSION": 3,
+      "GEOM3D_SPAN_VERSION": 4,
+      "GEOM3D_PASS_VERSION": 5,
+      "GEOM3D_TILE_SIDE": 4,
+      "GEOM3D_MAX_BLUR": 12,
+      "GEOM3D_COORD_SHIFT": 14,
+      "GEOM3D_POINT": 0,
+      "GEOM3D_LINE": 1,
+      "GEOM3D_TRIANGLE": 2,
+      "GEOM3D_SPHERE": 3,
+      "GEOM3D_POINT_RUN": 4
+    },
+    "anchor3dFlags": {
+      "ANCHOR_3D_OFFSET_X": 1,
+      "ANCHOR_3D_OFFSET_Y": 2,
+      "ANCHOR_3D_OPACITY": 4
+    },
+    "nodeFlags": {
+      "NODE_FLAG_HIT": 1,
+      "NODE_FLAG_DYNAMIC": 2,
+      "NODE_FLAG_SCROLL": 4,
+      "NODE_FMT_SHIFT": 3,
+      "NODE_FMT_MASK": 24,
+      "NODE_FLAG_FOCUSABLE": 32,
+      "NODE_FLAG_CLIP": 64,
+      "NODE_FLAG_SCROLL_X": 128,
+      "NODE_FLAG_SCROLL_BOUNCE": 256,
+      "NODE_FLAG_SCROLL_LOOP": 512,
+      "NODE_FLAG_SCROLL_THUMB": 1024,
+      "NODE_FLAG_ELLIPSIS": 2048,
+      "NODE_FLAG_MULTILINE": 4096,
+      "NODE_FLAG_INIT_HIDDEN": 8192,
+      "NODE_FLAG_INIT_CHECKED": 16384,
+      "NODE_FLAG_AUTO_REFLOW": 32768,
+      "NODE_FLAG_REFLOW_FIXED": 65536,
+      "NODE_FLAG_REFLOW_ROW": 131072,
+      "NODE_FLAG_TOGGLE_CHECKED": 262144,
+      "NODE_FLAG_TEXT_INTRINSIC": 524288,
+      "NODE_FLAG_REFLOW_CENTER": 1048576,
+      "NODE_FLAG_REFLOW_END": 2097152
+    },
+    "reflow": {
+      "REFLOW_ALIGNED_VERSION": 65536
+    },
+    "dynamicFormat": {
+      "FMT_TEXT": 0,
+      "FMT_INT": 1,
+      "FMT_PERCENT": 2,
+      "FMT_BOOL": 3
+    },
+    "visualFlags": {
+      "VIS_FLAG_NO_BG": 1
+    },
+    "textAlign": {
+      "TEXT_ALIGN_LEFT": 0,
+      "TEXT_ALIGN_CENTER": 1,
+      "TEXT_ALIGN_RIGHT": 2
+    },
+    "componentState": {
+      "ST_NORMAL": 0,
+      "ST_HOVERED": 1,
+      "ST_PRESSED": 2,
+      "ST_CHECKED": 3,
+      "ST_DISABLED": 4,
+      "ST_FOCUS": 5,
+      "STATE_COUNT": 6
+    },
+    "componentStateFlags": {
+      "STF_NONE": 0,
+      "STF_HOVERED": 1,
+      "STF_PRESSED": 2,
+      "STF_CHECKED": 4,
+      "STF_DISABLED": 8,
+      "STF_FOCUS": 16
+    },
+    "guiError": {
+      "OK": 0,
+      "E_FORMAT": 1,
+      "E_MAGIC": 2,
+      "E_VERSION": 3,
+      "E_TRUNCATED": 4,
+      "E_CRC": 5,
+      "E_TOOMANY": 6,
+      "E_SECTION": 7,
+      "E_REFERENCE": 8,
+      "E_REENTRANT": 9
+    },
+    "effectId": {
+      "EFFECT_SET_STATE": 1,
+      "EFFECT_SET_VALUE": 2,
+      "EFFECT_EMIT": 3
+    },
+    "effectStateSlot": {
+      "EFFECT_STATE_CHECKED": 0,
+      "EFFECT_STATE_DISABLED": 1,
+      "EFFECT_STATE_FOCUS": 2
+    },
+    "colorFormat": {
+      "COLOR_RGB565": 0,
+      "COLOR_RGB888": 1,
+      "COLOR_XRGB8888": 2,
+      "COLOR_RGB332": 3,
+      "COLOR_GRAY8": 4,
+      "COLOR_GRAY2": 5,
+      "COLOR_MONO1": 6,
+      "COLOR_PAL2_BWR": 7,
+      "COLOR_PAL2_BWRY": 8
+    }
+  }
+}

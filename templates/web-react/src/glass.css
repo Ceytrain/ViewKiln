@@ -1,0 +1,659 @@
+@font-face {
+  font-family: DM;
+  src: url("./fonts/dm-sans.woff2");
+  font-weight: 100 1000;
+}
+@font-face {
+  font-family: Mono;
+  src: url("./fonts/ibm-plex-mono.woff2");
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: #070b18;
+  color: #ffffff;
+  font: 500 15px DM;
+  user-select: none;
+  overflow: hidden;
+}
+
+#app {
+  display: grid;
+  place-items: center;
+  height: 100dvh;
+}
+
+main {
+  position: relative;
+  width: 800px;
+  height: 480px;
+  background: #090e22;
+  overflow: hidden;
+  box-shadow: 0 28px 70px #02040a99;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  transition: transform 0.16s cubic-bezier(0.34, 1.4, 0.64, 1), background-color 0.22s, color 0.22s;
+}
+
+button:active {
+  transform: scale(0.93);
+}
+
+/* Living Aurora Backdrop */
+.bg-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 800px;
+  height: 480px;
+}
+
+.bg-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 800px;
+  height: 480px;
+}
+
+/* Main Spatial Control Center Grid */
+.stage {
+  position: absolute;
+  left: 28px;
+  top: 74px;
+  width: 744px;
+  height: 382px;
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+}
+
+.col-left {
+  width: 256px;
+  height: 382px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.col-mid {
+  width: 248px;
+  height: 382px;
+  display: flex;
+  flex-direction: column;
+}
+
+.col-right {
+  width: 208px;
+  height: 382px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* VisionOS Liquid Glass Surface */
+.glass-card {
+  position: relative;
+  border-radius: 28px;
+  background: #0f162c6e;
+  backdrop-filter: blur(18px);
+  border: 1px solid #ffffff30;
+  box-shadow: inset 0 1px 0 #ffffff47, 0 18px 38px #0407145c;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Column 1 Top: 2x2 QuickToggle Matrix */
+.tile-toggles {
+  width: 256px;
+  height: 206px;
+  padding: 16px;
+  justify-content: space-between;
+}
+
+.toggle-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.qt-btn {
+  width: 106px;
+  height: 80px;
+  border-radius: 20px;
+  background: #ffffff14;
+  border: 1px solid #ffffff1c;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.qt-btn:hover {
+  background: #ffffff21;
+}
+
+.qt-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.22s, transform 0.2s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.qt-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffffdb;
+  letter-spacing: -0.1px;
+}
+
+/* Column 1 Bottom: Climate Stepper Glass Card */
+.tile-climate {
+  width: 256px;
+  height: 160px;
+  padding: 16px 20px 18px;
+  justify-content: space-between;
+}
+
+.tile-head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tile-head-left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 640;
+  color: #ffffffd9;
+}
+
+.climate-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: #7dd3fc;
+}
+
+.climate-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.glass-circle-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background: #ffffff21;
+  border: 1px solid #ffffff2e;
+  box-shadow: inset 0 1px 0 #ffffff3d;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 550;
+}
+
+.glass-circle-btn:hover {
+  background: #ffffff36;
+}
+
+.temp-readout {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+}
+
+.temp-num {
+  width: 58px;
+  text-align: right;
+  font-size: 44px;
+  font-weight: 660;
+  letter-spacing: -2px;
+  line-height: 1;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.temp-deg {
+  font-size: 24px;
+  font-weight: 520;
+  color: #ffffffad;
+  margin-top: 2px;
+}
+
+.climate-foot {
+  font-size: 12px;
+  color: #ffffff80;
+}
+
+/* Column 2: Spatial Media & Artwork Glass Card */
+.tile-media {
+  width: 248px;
+  height: 382px;
+  padding: 18px;
+  justify-content: space-between;
+}
+
+.orb-frame {
+  position: relative;
+  width: 212px;
+  height: 162px;
+  border-radius: 20px;
+  background: #080d1e66;
+  border: 1px solid #ffffff26;
+  box-shadow: inset 0 1px 0 #ffffff2e;
+  overflow: hidden;
+}
+
+@keyframes orbFloat {
+  0% {
+    transform: translateY(3px) scale(0.98);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.03);
+  }
+  100% {
+    transform: translateY(3px) scale(0.98);
+  }
+}
+
+.orb-idle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 212px;
+  height: 162px;
+}
+
+.orb-live {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 212px;
+  height: 162px;
+  animation: orbFloat 3s ease-in-out infinite;
+}
+
+.media-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.media-title {
+  font-size: 23px;
+  font-weight: 690;
+  letter-spacing: -0.7px;
+  color: #ffffff;
+}
+
+.media-sub {
+  font: 500 12px Mono;
+  color: #ffffff96;
+}
+
+.transport {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 4px;
+}
+
+.transport-sub {
+  width: 42px;
+  height: 42px;
+  border-radius: 21px;
+  background: #ffffff1a;
+  border: 1px solid #ffffff24;
+  color: #ffffffdb;
+}
+
+.transport-sub:hover {
+  background: #ffffff2e;
+}
+
+.transport-main {
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  background: #ffffff;
+  color: #0b1024;
+  box-shadow: 0 10px 26px #04071473;
+}
+
+.transport-main:hover {
+  background: #eef4ff;
+}
+
+.play-box-lg {
+  position: relative;
+  width: 22px;
+  height: 22px;
+}
+
+.play-box-sm {
+  position: relative;
+  width: 18px;
+  height: 18px;
+}
+
+.icon-abs {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.media-pill-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.spatial-chip {
+  height: 28px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: #ffffff17;
+  border: 1px solid #ffffff24;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffffc7;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.scene-label-box {
+  position: relative;
+  width: 82px;
+  height: 16px;
+}
+
+.scene-label-txt {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 82px;
+  height: 16px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+/* Column 3: Reusable LiquidSlider Cards */
+.tile-slider {
+  width: 208px;
+  height: 183px;
+  padding: 18px;
+  justify-content: space-between;
+}
+
+.slider-val-row {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 3px;
+}
+
+.slider-num {
+  width: 46px;
+  text-align: left;
+  font-size: 32px;
+  font-weight: 680;
+  letter-spacing: -1.4px;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.slider-unit {
+  font-size: 16px;
+  font-weight: 560;
+  color: #ffffff99;
+}
+
+.liquid-capsule {
+  position: relative;
+  width: 172px;
+  height: 44px;
+  border-radius: 22px;
+  background: #070b1866;
+  border: 1px solid #ffffff2b;
+  box-shadow: inset 0 2px 6px #03050d66;
+  overflow: hidden;
+}
+
+.liquid-track {
+  display: block;
+  width: 172px;
+  height: 44px;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.liquid-fill {
+  display: block;
+  width: 172px;
+  height: 44px;
+  border-radius: 22px;
+  background: #ffffffe8;
+  transform-origin: left;
+}
+
+.slider-hit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 172px;
+  height: 44px;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.slider-hint {
+  font-size: 12px;
+  color: #ffffff85;
+}
+
+/* Top Morphing Dynamic Island (rendered above stage in painter order) */
+.island-host {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 800px;
+  height: 132px;
+  pointer-events: none;
+}
+
+.island-pill {
+  position: absolute;
+  left: 278px;
+  top: 16px;
+  width: 244px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 20px;
+  background: #090d1ae6;
+  border: 1px solid #ffffff2e;
+  box-shadow: inset 0 1px 0 #ffffff24, 0 12px 28px #02050f80;
+  justify-content: space-between;
+  pointer-events: auto;
+  z-index: 10;
+  transition: transform 0.24s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.18s;
+}
+
+.island-pill:hover {
+  background: #0e1428f2;
+}
+
+.island-left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.island-brand {
+  font-size: 14px;
+  font-weight: 660;
+  letter-spacing: -0.3px;
+  color: #ffffff;
+}
+
+.island-sep {
+  width: 3px;
+  height: 3px;
+  border-radius: 2px;
+  background: #ffffff5c;
+}
+
+.island-tag {
+  font-size: 13px;
+  color: #ffffffa8;
+}
+
+@keyframes wavePulse {
+  0% {
+    transform: scale(0.85);
+  }
+  50% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(0.85);
+  }
+}
+
+.island-dot-idle,
+.island-dot-live {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.island-dot-idle {
+  background: #ffffff52;
+}
+
+.island-dot-live {
+  background: #34d399;
+  animation: wavePulse 1.3s ease-in-out infinite;
+}
+
+.island-sheet {
+  position: absolute;
+  left: 180px;
+  top: 14px;
+  width: 440px;
+  height: 108px;
+  padding: 16px 20px;
+  border-radius: 30px;
+  background: #0b1124cc;
+  backdrop-filter: blur(22px);
+  border: 1px solid #ffffff38;
+  box-shadow: inset 0 1px 0 #ffffff40, 0 14px 28px #02051080;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: auto;
+  z-index: 20;
+  transition: transform 0.3s cubic-bezier(0.34, 1.32, 0.64, 1), opacity 0.2s;
+}
+
+.island-art-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #38bdf8 0%, #6366f1 52%, #ec4899 100%);
+  box-shadow: inset 0 1px 0 #ffffff5c, 0 8px 20px #060a1866;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.island-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-left: 14px;
+  margin-right: auto;
+}
+
+.island-title {
+  font-size: 18px;
+  font-weight: 680;
+  letter-spacing: -0.4px;
+  color: #ffffff;
+}
+
+.island-sub {
+  font: 500 12px Mono;
+  color: #ffffff9e;
+}
+
+.island-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.island-play {
+  width: 42px;
+  height: 42px;
+  border-radius: 21px;
+  background: #ffffff;
+  color: #0b1024;
+  box-shadow: 0 6px 16px #0000004d;
+}
+
+.island-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  background: #ffffff1f;
+  border: 1px solid #ffffff26;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+}

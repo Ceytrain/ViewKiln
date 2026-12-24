@@ -1,0 +1,95 @@
+{
+  "magic": "VKB1",
+  "byteOrder": "little",
+  "limits": {
+    "states": 256,
+    "nodes": 256,
+    "handlers": 256,
+    "instructions": 4096,
+    "stack": 16,
+    "durationMs": 2147483647
+  },
+  "eventPayload": {
+    "type": "i32",
+    "whenAbsent": 0
+  },
+  "asyncFrameBytes": 24,
+  "records": {
+    "asyncBudget": { "slots": "u32" },
+    "asyncOperation": { "owner": "u32" },
+    "header": {
+      "magic": "bytes4",
+      "stateCount": "u32",
+      "nodeCount": "u32",
+      "handlerCount": "u32",
+      "instructionCount": "u32"
+    },
+    "node": {
+      "uid": "u32"
+    },
+    "state": {
+      "initial": "i32"
+    },
+    "handler": {
+      "event": "u32",
+      "entry": "u32"
+    },
+    "instruction": {
+      "opcode": "u8",
+      "slot": "u8",
+      "property": "u8",
+      "reserved": "u8",
+      "immediate": "u32"
+    }
+  },
+  "sectionOrder": [
+    "node",
+    "state",
+    "handler",
+    "instruction"
+  ],
+  "operands": [
+    "none",
+    "literal",
+    "state",
+    "branch",
+    "property",
+    "animation",
+    "effect"
+  ],
+  "optionalTail": "Only with AWAIT. asyncBudget then one asyncOperation followed by a non-empty NUL-terminated UTF-8 service descriptor per AWAIT, in instruction order. Immediate is byte offset from end of instructions. Owner zero is reserved.",
+  "commitEntry": 4294967295,
+  "keyDown": {
+    "entryBit": 2147483648,
+    "event": 4294967294,
+    "modifierShift": 16,
+    "keys": ["", "Tab", "Enter", " ", "Escape", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Backspace", "Delete", "Home", "End"],
+    "flags": ["shiftKey", "ctrlKey", "altKey", "metaKey", "repeat"],
+    "description": "First non-commit handler only. The tagged PC opts in to key-down before default input routing. State 0 carries preventDefault for this dispatch. Low bits are the backend navigation key or a printable ASCII character, high bits are modifiers. PAYLOAD with a nonzero immediate masks the input."
+  },
+  "effectFlags": {
+    "nodeTarget": 1
+  },
+  "opcodes": [
+    {"id": 0, "name": "RETURN", "operands": "none", "pop": 0, "push": 0},
+    {"id": 1, "name": "PUSH", "operands": "literal", "pop": 0, "push": 1},
+    {"id": 2, "name": "LOAD", "operands": "state", "pop": 0, "push": 1},
+    {"id": 3, "name": "STORE", "operands": "state", "pop": 1, "push": 0},
+    {"id": 4, "name": "PAYLOAD", "operands": "literal", "pop": 0, "push": 1},
+    {"id": 5, "name": "NOT", "operands": "none", "pop": 1, "push": 1},
+    {"id": 6, "name": "ADD", "operands": "none", "pop": 2, "push": 1},
+    {"id": 7, "name": "SUBTRACT", "operands": "none", "pop": 2, "push": 1},
+    {"id": 8, "name": "EQUAL", "operands": "none", "pop": 2, "push": 1},
+    {"id": 9, "name": "LESS", "operands": "none", "pop": 2, "push": 1},
+    {"id": 10, "name": "JUMP", "operands": "branch", "pop": 0, "push": 0},
+    {"id": 11, "name": "IF_FALSE", "operands": "branch", "pop": 1, "push": 0},
+    {"id": 12, "name": "SET_PROPERTY", "operands": "property", "pop": 1, "push": 0},
+    {"id": 13, "name": "ANIMATE_PROPERTY", "operands": "animation", "pop": 1, "push": 0},
+    {"id": 14, "name": "EFFECT", "operands": "effect", "pop": 1, "push": 0},
+    {"id": 15, "name": "AWAIT", "operands": "literal", "pop": 1, "push": 0},
+    {"id": 16, "name": "REVOKE", "operands": "literal", "pop": 0, "push": 0},
+    {"id": 17, "name": "CAPTURE", "operands": "none", "pop": 0, "push": 1},
+    {"id": 18, "name": "OUTCOME", "operands": "none", "pop": 0, "push": 1},
+    {"id": 19, "name": "RESULT", "operands": "none", "pop": 0, "push": 1}
+  ]
+}
