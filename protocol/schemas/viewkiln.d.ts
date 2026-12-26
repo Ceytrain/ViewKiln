@@ -1,4 +1,4 @@
-// Generated from protocol/schemas/vkb1.json and protocol/schemas/property.json by vk abi --regen.
+// Generated from protocol/schemas/vkb.json and protocol/schemas/property.json by vk abi --regen.
 type ViewKilnNode = { readonly __viewkilnNode: unique symbol };
 type ViewKilnProperty =
     | "offsetX"
@@ -52,7 +52,7 @@ declare function setValue(slot: number | string, value: number | boolean): void;
 declare function emit(signalId: number | string, value: number | boolean): void;
 declare function effect(effectId: number, slot: number, param: number, value: number | boolean): void;
 
-// Binary layout from protocol/schemas/uib1.json.
+// Binary layout from protocol/schemas/vku.json.
 type ViewKilnGeometryABI = {
     readonly MOTION_BEZIER_Q27: 49532;
     readonly MOTION_PAUSE_WHEN: 256;

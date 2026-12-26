@@ -14,6 +14,17 @@
 | Backend | 执行通用绘制操作，按能力加速 | [runtime/backends](https://github.com/Ceytrain/ViewKiln-Runtime/tree/main/backends) |
 | Device | 对接平台驱动，注册应用可用的服务 | [runtime/ports](https://github.com/Ceytrain/ViewKiln-Runtime/tree/main/ports) |
 
+## 四个核心职责
+
+| 职责 | 设定值变化时发生什么 |
+| --- | --- |
+| Data · 数据 | 记录控件、范围、当前值、设备绑定和显示资源。 |
+| Computation · 计算 | 编译器解析输入到输出的依赖，预先求解常量，按需保留插值、关键帧、布局规则或数值运算。 |
+| Scheduling · 调度 | 同一个 `vk_app` 接收触摸与时间，更新需要变化的输出。相同区间可复用进度和缓动，属性仍能独立中断。 |
+| Rendering · 绘制 | 旧位置与新位置标记为脏区。Runtime 按层序合成，Backend 绘制，Host 决定分块、显示页和提交。 |
+
+四个职责贯穿上表各层。普通固件可关闭连续绘制能力。启用后，控件和连续图形共用一个应用包、工作区规划、输入归属与退出流程。详见[应用执行](../runtime/docs/workspace.md)和[可选连续图形](../runtime/docs/graph.md)。已发行工具的功能以对应版本为准。
+
 ## 工程入口
 
 CLI 的工程模块向命令行和本地编辑器提供同一套创建与解析规则。独立 UI 保留 `viewkiln.config.json`。跨工程协作时可在共同根目录添加 [`viewkiln.json`](../docs/usage.md#workspace-contract)，关联 UI、固件、固定应用头文件的输出目录和可选设备描述。它不参与设备端内存分配，也不写入 VKP。

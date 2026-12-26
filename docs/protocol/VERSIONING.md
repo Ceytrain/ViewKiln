@@ -1,5 +1,7 @@
 # ViewKiln Binary & Protocol Versioning Standard (`VERSIONING`)
 
+Use logical names in code and guides. The [protocol registry](../../protocol/schemas/formats.json) maps each name to its wire identifier. Compatibility checks must also consider used operations and available memory.
+
 ## 1. Four-Way Separation Principle
 
 Every ViewKiln artifact and protocol strictly separates four concerns:
@@ -24,7 +26,7 @@ Every ViewKiln artifact and protocol strictly separates four concerns:
 | :--- | :--- | :--- | :--- | :--- |
 | **VKP** (Package) | `.vkp` | `VKP1` | `u32 version` (`1`) | Add new section FourCC entries; unknown optional sections are skippable. |
 | **VKU** (UI Tree) | *(in `.vkp`)* | `VKU1` | `u32 version` (`major<<16 \| minor`, `0.4` or `1.0` for [aligned reflow](blob-v0.4.md#局部重排与对齐)) | Extend via `flags` (`NODE_FLAG_*`, `ASSET_FMT_MASK`, `ASSET_FLAG_*`) and reserved fields. |
-| **VKB** (Behavior) | *(in `.vkp`)* | `VKB1` | Schema-gated (`protocol/schemas/vkb1.json`) | Add effects via `OP_EFFECT` IDs; widen limits backward-compatibly. |
+| **VKB** (Behavior) | *(in `.vkp`)* | `VKB1` | Schema-gated (`protocol/schemas/vkb.json`) | Add effects via `OP_EFFECT` IDs; widen limits backward-compatibly. |
 | **VKA** (Motion) | *(in `.vkp`)* | `VKA2` | Property-ID driven (`protocol/schemas/property.json`) | Add properties via `protocol/schemas/property.json` IDs without changing header. |
 | **VKC** (Controls) | *(in `.vkp`)* | `VKC1` | `u32 version` (`1`) + `u32 kind` + `u32 flags` | Add new `VK_CTRL_KIND_*` values and per-kind `flags`. |
 | **VKR** (Resource) | `.vkr` | *(raw blob)* | Described by `VKU` asset `type × flags` + `assets.manifest.json` | Add pixel formats in `VK_GUI_ASSET_FMT_MASK` (`flags & 0x0F`). |

@@ -65,7 +65,7 @@ Web 源码 (React + cobe / three / ...)
 
 ## 4. Step 1B 公共契约
 
-[UIB1 Schema](../../protocol/schemas/uib1.json) 定义资产、视觉、投影标志与二进制记录。[属性 Schema](../../protocol/schemas/property.json) 定义属性编号、范围和运行时可用性。Rust 构建时生成记录和属性表。重新构建 CLI 后，运行 `vk abi --regen` 更新 几何头 (`ViewKiln/runtime/include/viewkiln/asset/vk_geom3d.h`)、属性头 (`ViewKiln/runtime/include/viewkiln/render/vk_property.h`) 和 [TS 声明](../../protocol/schemas/viewkiln.d.ts)。`vk abi --check` 比对生成物与编译时 Schema，C 和 Rust 在编译期断言记录长度与字段偏移。
+[VKU1 Schema](../../protocol/schemas/vku.json) 定义资产、视觉、投影标志与二进制记录。[属性 Schema](../../protocol/schemas/property.json) 定义属性编号、范围和运行时可用性。Rust 构建时生成记录和属性表。重新构建 CLI 后，运行 `vk abi --regen` 更新 几何头 (`ViewKiln/runtime/include/viewkiln/asset/vk_geom3d.h`)、属性头 (`ViewKiln/runtime/include/viewkiln/render/vk_property.h`) 和 [TS 声明](../../protocol/schemas/viewkiln.d.ts)。`vk abi --check` 比对生成物与编译时 Schema，C 和 Rust 在编译期断言记录长度与字段偏移。
 
 ### 4.1 几何资产与投影锚点
 
@@ -126,7 +126,7 @@ Web 源码 (React + cobe / three / ...)
 
 ### 4.5 点云批次与分块复用
 
-`protocol/schemas/uib1.json` 定义 `GEOM3D_POINT_RUN`。在坐标和尺寸量化后，编译器合并顶点索引连续、材质和尺寸相同的相邻点。每批复用一个 12 字节图元记录，`a` 是起始顶点，`b` 是数量，`c` 与光照字节为零。保留顶点顺序以保持透明叠加和逐次 RGB565 舍入。挂载校验要求每批至少两个点，索引范围合法，所有批次点数之和不超过顶点表长度。旧版固件会拒绝新类型，新版仍接受单点记录。
+`protocol/schemas/vku.json` 定义 `GEOM3D_POINT_RUN`。在坐标和尺寸量化后，编译器合并顶点索引连续、材质和尺寸相同的相邻点。每批复用一个 12 字节图元记录，`a` 是起始顶点，`b` 是数量，`c` 与光照字节为零。保留顶点顺序以保持透明叠加和逐次 RGB565 舍入。挂载校验要求每批至少两个点，索引范围合法，所有批次点数之和不超过顶点表长度。旧版固件会拒绝新类型，新版仍接受单点记录。
 
 运行时仅对不超过一个像素的批次启用覆盖率绘制。先计算深度并剔除被中心球体遮挡的背面点，再为可见点算相对坐标和四个 A8 权重。`vk_draw_ops_t.coverage` 按序消费 2×2 覆盖率，后端只认识二维像素及裁剪。没有该回调时沿用逐点绘制。新增的回调位于表尾，C 宿主和引擎要一起重编。
 
@@ -142,7 +142,7 @@ Web 源码 (React + cobe / three / ...)
 | 自转动画与后续拖拽交互 | 编译为 `VKA2` 循环轨道 + `VKB1` 指针事件处理器 | 运行时标准 `VKA2`/`VKB1` 驱动 `ROTATE_Y` / `ROTATE_X` |
 | 9 个城市标签 + 2 条航线标签 | 按球面经纬度换算为纯局部 3D 坐标 `(x, y, z)` 写入 `anchor_3d` | 通用 3D→2D 投影每帧更新子节点位置与 `OPACITY` |
 | 星环（SVG `textPath` + CSS 3D 倾斜） | 离线排字、反投影和遮罩采样 | 周期纹理插值与 A8 提交 |
-| 标题 `h1`、背景与页面布局 | 标准 DOM/React 编译 | 现有 `UIB1` + `VKB1`，零新增 |
+| 标题 `h1`、背景与页面布局 | 标准 DOM/React 编译 | 现有 `VKU1` + `VKB1`，零新增 |
 
 整个过程中，**引擎对 “COBE”、“地球”、“城市” 一无所知**，也不存在任何魔数 `data-id` 约定。
 
@@ -157,7 +157,7 @@ Web 源码 (React + cobe / three / ...)
 | 阶段 | 内容 | 涉及范围 | 验收标准 |
 | :--- | :--- | :--- | :--- |
 | **Step 1A（已完成）** | 设计规范定稿与契约清单确认 | `docs/protocol/web-graphics-bake.md` | 与架构红线对齐，明确 Schema 增量 |
-| **Step 1B（已完成）** | 公共契约升级：`protocol/schemas/uib1.json`（`ASSET_GEOM3D`、`VIS_GEOM3D`、通用 `anchor_3d`）与 `protocol/schemas/property.json`（`uint64_t` 掩码 + `ROTATE_X` / `ROTATE_Y` / `FRAME`） | `protocol/schemas/`、代码生成器 | `vk abi --check` 三端（C / Rust / TS）一致，既有单测全绿 |
+| **Step 1B（已完成）** | 公共契约升级：`protocol/schemas/vku.json`（`ASSET_GEOM3D`、`VIS_GEOM3D`、通用 `anchor_3d`）与 `protocol/schemas/property.json`（`uint64_t` 掩码 + `ROTATE_X` / `ROTATE_Y` / `FRAME`） | `protocol/schemas/`、代码生成器 | `vk abi --check` 三端（C / Rust / TS）一致，既有单测全绿 |
 | **Step 1C（CCM4211 首验通过）** | MCU 通用定点 3D 原语与锚点投影 + PC 编译期几何提取（以 `templates/cobe-v2` 端到端验证） | `runtime/`、`compiler/` | 零 `malloc`/`stdio`/重浮点门禁通过；CCM4211 与 ESP32-S3 实板跑通并测出真实 FPS/内存 |
 | **Step 2A–2E** | 通用网格、色段与 Three.js 旋转网格 | `compiler/`、测试模板 | 离线对照与 CCM4211 实测 |
 | **Step 3A–3E（有限采样）** | 相位失效、共享背景、材质表、姿态采样与离散视角 | `compiler/`、`runtime/`、宿主诊断 | Backdrop 实测与未通过项 |
@@ -209,7 +209,7 @@ Web 源码 (React + cobe / three / ...)
 
 `scene1` 是工具间的中间数据。React 工程沿用库的原生 API，无需手写 IR。CLI 通过 Node AOT 展开 React 图形工程。Studio Daemon 和浏览器编译器可消费已降维的 `.vk`，这两条路径不执行 Node 采样。Three 入口限正方形视口，支持 `MeshBasicMaterial`、`PointsMaterial` 和 `LineBasicMaterial` 子集。纹理与 Lambert 已在共享 IR 验证，Three 入口未开放这两类材质。虚拟时钟在 0、16、127、1000、4096 ms 采样，用于排除观测到的非线性变化，不能证明任意函数始终线性。已知近似记录在 `approximate`。
 
-几何 v4 的头后接颜色表、`phase_count + 1` 个小端 u32 偏移和有序的 `(x, y, count, color_index)` 色段。偏移单位为记录，首项为 0，末项为总记录数。每相位行内不可重叠。定义见 [UIB1](../../protocol/schemas/uib1.json)，禁止直接改生成头。设备通过二分找分块首行，再提交 `fill`。旧固件使用 `allowSpans: false`，静态图像仍可用，需要相位的网格明确拒绝。既有 v1–3 资产继续使用原读取路径。
+几何 v4 的头后接颜色表、`phase_count + 1` 个小端 u32 偏移和有序的 `(x, y, count, color_index)` 色段。偏移单位为记录，首项为 0，末项为总记录数。每相位行内不可重叠。定义见 [VKU1](../../protocol/schemas/vku.json)，禁止直接改生成头。设备通过二分找分块首行，再提交 `fill`。旧固件使用 `allowSpans: false`，静态图像仍可用，需要相位的网格明确拒绝。既有 v1–3 资产继续使用原读取路径。
 
 ### 构建配置与报告
 

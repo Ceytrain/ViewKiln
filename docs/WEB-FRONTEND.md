@@ -32,7 +32,7 @@ vk dev --project my-app
                                                      ↓
                              WebInput v1（内存中的组件和源码位置）
                                                      ↓
-.html / .vk / 既有工程 ────────────────────→ Rust Core → VKP1 → C99
+.html / .vk / 既有工程 ────────────────────→ Rust Core → VKP → C99
 ```
 
 | 职责 | 决策 |
@@ -122,7 +122,7 @@ vk device monitor --port COM8 --baud 921600 --duration 5
 }
 ```
 
-编译器支持单一可解析的状态条件。动态类和内联 SVG 根元素的布尔属性可复用同一条状态路径。使用带播放条件的包需要配套 Runtime，详见 [VKA2](../docs/protocol/css-motion.md) 和 浏览器对照结果。这里的连续反向指 CSS 过渡被反复打断。尚不能保存 `element.animate()` 返回的对象并在其他事件中调用它的播放方法。
+编译器支持单一可解析的状态条件。动态类和内联 SVG 根元素的布尔属性可复用同一条状态路径。使用带播放条件的包需要配套 Runtime，详见 [VKA](../docs/protocol/css-motion.md) 和 浏览器对照结果。这里的连续反向指 CSS 过渡被反复打断。尚不能保存 `element.animate()` 返回的对象并在其他事件中调用它的播放方法。
 
 ## 事件中的样式写入与 Web Animations
 

@@ -47,7 +47,7 @@
 static uint64_t arena[(UI_WORKSPACE_ARM_M7_BYTES + 7u) / 8u];
 ```
 
-需要接收任意新包或独立 VKU1 的宿主使用通用构建。原 `vk_app_measure_ram` 和 `vk_app_mount` 无须附加配置。仅当 C 端要在包外替换图片、创建动画或控制其他属性时，使用显式扩展，例如下面的两个图片替换位置。扩展只包含描述符，像素由宿主持有。
+需要接收任意新包或独立 VKU 的宿主使用通用构建。原 `vk_app_measure_ram` 和 `vk_app_mount` 无须附加配置。仅当 C 端要在包外替换图片、创建动画或控制其他属性时，使用显式扩展，例如下面的两个图片替换位置。扩展只包含描述符，像素由宿主持有。
 
 ```c
 static const vk_component_workspace_config_t extra = {

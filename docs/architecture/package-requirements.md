@@ -1,12 +1,12 @@
 # 应用包能告诉设备什么
 
-## CLI 与 Studio 怎样选择设备描述
+## 怎样选择设备描述
 
 目标选择及类型生成由 CLI 库提供。一次构建只用一份设备目录，按实机、显式快照、工程快照、工程默认值的顺序选择。实时能力可以改变本次构建和生成的编辑器提示，不会自动覆盖离线目标。连接或显式保存时只沿用新目录中同名属性和集合的本地采样周期。显式保存会用静态字段白名单替换快照，原目标专属的采样项随之移除。切换目标后仍会校验应用实际引用的数据和命令。
 
-只有产品明确要求某种输入时才填写工程的 `target.requiredInputs`，如 `["mouse", "keyboard"]` 表示两者都必须具备。其余可选值沿用设备目录的 `touch`、`encoder`、`text`。空设备输入列表表示没有输入，未提供列表则未核对。不能从普通按钮推断出特定输入硬件。此项只属于工程，独立 VKP1 无法恢复。
+只有产品明确要求某种输入时才填写工程的 `target.requiredInputs`，如 `["mouse", "keyboard"]` 表示两者都必须具备。其余可选值沿用设备目录的 `touch`、`encoder`、`text`。空设备输入列表表示没有输入，未提供列表则未核对。不能从普通按钮推断出特定输入硬件。此项只属于工程，独立 VKP 无法恢复。
 
-设备字段 `appFormats` 列出固件支持的应用容器、运行段和扩展。标准 Host 在线查询与离线导出共用该字段。开启 VM 的标准构建发布 `["VKP1","VKU1","VKC1","VKA2","VKA2.playback","VKB1","VKA2.inputs"]`。关闭 VM 时省略 VKB1 与动态输入。自有 Host 按固件实际能力声明。
+设备字段 `appFormats` 列出固件支持的应用容器、分段和扩展。标准 Host 在线查询和离线导出共用该字段。固件按实际构建公告行为指令、播放控制、动态输入和可选的连续图形能力。字段使用[协议标识](../../protocol/schemas/formats.json)，工程和指南使用逻辑名称。自有 Host 可直接复用 SDK 导出的设备描述。
 
 工具从包内实际使用的标志恢复要求。已知缺项时，工程与独立包均拒绝。旧描述没有字段时离线开发可继续，工具列出待核对项。实机预览或推送要求固件明确确认包用到的播放控制和动态输入扩展，未确认时在发送应用数据前停止。普通旧包沿用原规则。仍需分别检查工作区、数据、命令与异步服务。格式匹配无法证明画质或流畅度。
 
@@ -24,11 +24,11 @@
 |---|---|
 | width、height、colorFormat | 检查固定尺寸或视口闭区间。色彩格式不同且转换能力不明时提示复核 |
 | maxBundleBytes、canPersist、partitionBytes | 接收上限与写入上限分开处理。旧容量字段为零时视为未报告 |
-| properties、events、collections | 比对 VKC1 标识和路由。按 [Host 字段匹配](https://github.com/Ceytrain/ViewKiln-Runtime/blob/main/src/workspace/vk_data_session.c) 检查集合。缺少来源时不从名称哈希猜原文 |
+| properties、events、collections | 比对 VKC 标识和路由。按 [Host 字段匹配](https://github.com/Ceytrain/ViewKiln-Runtime/blob/main/src/workspace/vk_data_session.c) 检查集合。缺少来源时不从名称哈希猜原文 |
 | 可选的 workspaceAbi 与 arenaLimitBytes | 两者齐备才复用 Demand 复算默认应用工作区。已知 ABI 为 armM7、xtensa32、win64。硬上限为 0 表示没有容量。不能用芯片名选择 ABI，不能将 arenaBytes 当上限 |
 | 可选的 asyncSlots 与 asyncOperations | 分别检查并发槽数和完整操作字符串，例如 `["fetch /api/status", "json level"]`。0 槽和空清单明确拒绝相关需求。未声明的部分留给 Host，仍需在挂载时复核 |
 
-最后两行是工具接受的可选输入，用 PC 模拟设备验证。现有双板开发 Host 没有上报这些字段。本批沿用 VKDP1、VKP1 与原有固件，未增加移植必填项、MCU 常驻表或接收缓冲。默认工作区不含 Host 自有扩展、显示缓冲、异步池、栈和运行中可用内存。
+最后两行是工具接受的可选输入，用 PC 模拟设备验证。现有双板开发 Host 没有上报这些字段。本批沿用 VKDP1、VKP 与原有固件，未增加移植必填项、MCU 常驻表或接收缓冲。默认工作区不含 Host 自有扩展、显示缓冲、异步池、栈和运行中可用内存。
 
 **外部资源按当前包取用。** 只查询实际引用的资源，按缓存返回的 CRC 和包内元数据复算资源 ID。未命中时读取相邻清单或默认 `assets/<八位十六进制 ID>.vkr`，校验路径、长度、内容和清单。待传文件全部通过后才写首帧，工具端临时持有这些字节。内联预览不允许外部引用。资源查询是只读操作，资源写入与应用激活仍分开确认。CRC 和 ID 仅用于一致性检查，不证明来源可信。
 

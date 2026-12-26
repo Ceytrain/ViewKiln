@@ -31,7 +31,7 @@
 - **Header（16 B）**：`magic = "VKA2"`（`0x32414B56`）、`u32 track_count`、`u32 binding_count`、`u32 binding_off`。
 - **Tracks（自偏移 16 起，每条 32 B）** 依次为八个小端 u32，分别是轨道 UID、周期毫秒、延迟毫秒、迭代次数、属性与标志、关键帧偏移、关键帧数、曲线偏移。普通关键帧由万分比位置和属性值两个小端 u32 组成。
 - **Bindings** 从 `binding_off` 起，每条 12 B，依次为 `u32 node_index`、`u32 track_index`、`u32 trigger`。基础条件为 `0=ALWAYS`、`1=HOVERED`、`2=PRESSED`、`3=CHECKED`、`4=DISABLED`、`5=FOCUS`。
-- **播放标志** 仅用于关键帧。读取 [motion 枚举](../../protocol/schemas/uib1.json) 中的标志并与基础条件按位或。无标志时，条件决定动画是否存在。`MOTION_PAUSE_WHEN` 表示满足条件时暂停，允许用零条件表示一直暂停。`MOTION_RUN_WHEN` 表示满足条件时运行，其他时间暂停。`MOTION_CANCEL_WHEN` 表示满足条件时取消，其他时间存在。后两者只允许非零条件。
+- **播放标志** 仅用于关键帧。读取 [motion 枚举](../../protocol/schemas/vku.json) 中的标志并与基础条件按位或。无标志时，条件决定动画是否存在。`MOTION_PAUSE_WHEN` 表示满足条件时暂停，允许用零条件表示一直暂停。`MOTION_RUN_WHEN` 表示满足条件时运行，其他时间暂停。`MOTION_CANCEL_WHEN` 表示满足条件时取消，其他时间存在。后两者只允许非零条件。
 - **校验** 要求 `track_index < track_count`，移除播放标志后的条件在 0 至 5 之间。未知位、多个标志、过渡上使用播放标志和无效零条件均拒绝。帧与曲线必须位于轨道表与绑定表之后。旧 Runtime 会拒绝使用新标志的包。仅声明支持 VKA2 不能确认旧固件能读取扩展条件。
 
 ## 可选的状态输入

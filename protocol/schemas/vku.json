@@ -447,7 +447,13 @@
     "effectId": {
       "EFFECT_SET_STATE": 1,
       "EFFECT_SET_VALUE": 2,
-      "EFFECT_EMIT": 3
+      "EFFECT_EMIT": 3,
+      "EFFECT_NAVIGATE": 4,
+      "EFFECT_OVERLAY": 5,
+      "EFFECT_TIMER": 6,
+      "EFFECT_TEXT_INPUT": 7,
+      "EFFECT_SELECT_CHILD": 8,
+      "EFFECT_GRAPH_BLOCK": 9
     },
     "effectStateSlot": {
       "EFFECT_STATE_CHECKED": 0,

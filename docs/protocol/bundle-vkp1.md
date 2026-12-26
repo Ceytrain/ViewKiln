@@ -1,6 +1,6 @@
 # ViewKiln 统一组件包 · VKP1
 
-`VKP1`（`.vkp`）是 ViewKiln 将布局（`UIB1`）、行为字节码（`VKB1`）与声明式动效（`VKA2`）打包为单一文件的只读零拷贝归档格式。宿主或板端仅需一次接收/挂载即可按 FourCC 与名称哈希零拷贝取出全部子产物，无需在运行时分配堆内存。
+`VKP1`（`.vkp`）是 ViewKiln 将布局（`VKU1`）、行为字节码（`VKB1`）与声明式动效（`VKA2`）打包为单一文件的只读零拷贝归档格式。宿主或板端仅需一次接收/挂载即可按 FourCC 与名称哈希零拷贝取出全部子产物，无需在运行时分配堆内存。
 
 - 打包用 `vk build --project <dir>`，查看用 `vk inspect <file.vkp>`。参见 VKP1 写入实现。
 - 设备端零拷贝加载器：`runtime/include/viewkiln/asset/vk_bundle.h` 与 `runtime/src/asset/vk_bundle.c`。
@@ -43,6 +43,10 @@
 3. 每条条目满足 `(offset & 3) == 0`、`offset >= table_end`、`offset + size <= total_size`。
 4. 任意两条条目区间 `[offset, offset + size)` 互不重叠；`table_end` 至首条目之间、相邻条目之间以及末条目至 `total_size` 之间的全部填充字节均为 `0`。
 5. 复用 GUI 核心只读 Flash 查表 `vk_gui_crc32_update()`（零 `.bss`）校验全包 CRC32 与 `stored_crc` 一致。
+
+## 同一应用中的可选计算和绘制
+
+连续图形在 VKU 与 VKB 之外同时携带 `VGC1`、`VGS1`、`VGT1`、`VGI1`，分别描述数值块、场景、拓扑和图片。四段均为匿名段，内部版本字为 1。缺段、重名或错误的根绑定会导致应用装载失败。仍可包含 VKA 动画和 VKC 控件。普通事件表和私有回调共用 VKB，外部只能按公开事件入口派发。固件须声明相应执行能力。
 
 ## 设备端零拷贝接口
 

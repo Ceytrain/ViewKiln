@@ -90,6 +90,7 @@
     {"id": 16, "name": "REVOKE", "operands": "literal", "pop": 0, "push": 0},
     {"id": 17, "name": "CAPTURE", "operands": "none", "pop": 0, "push": 1},
     {"id": 18, "name": "OUTCOME", "operands": "none", "pop": 0, "push": 1},
-    {"id": 19, "name": "RESULT", "operands": "none", "pop": 0, "push": 1}
+    {"id": 19, "name": "RESULT", "operands": "none", "pop": 0, "push": 1},
+    {"id": 20, "name": "UNIT_BYTE", "operands": "literal", "pop": 1, "push": 1, "description": "Round 255 * clamp(x / positive_i32_immediate, 0, 1), half up. Requires VKB1.unitByte."}
   ]
 }

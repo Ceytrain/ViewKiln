@@ -9,7 +9,7 @@ React 和 Vue 的原页面保持原样。页面等到响应、判断 `ok` 后再
 | 环节 | 已实现的职责 |
 |---|---|
 | 前端 | 复用 3A 的 AST 识别和捕获。每次 `json()` 读取一个顶层静态 ASCII 标识符。结果契约为 i32。 |
-| 行为编译器 | 生成 `json field` 时收集去重字段，随行为缓存保存。没有增加等待点或改变 VKB1。 |
+| 行为编译器 | 生成 `json field` 时收集去重字段，随行为缓存保存。没有增加等待点或改变 VKB。 |
 | 共享编译管线 | 按目标预算和最长字段生成 `asyncPlan.json`、`*.workspace.json` 的 `supply.asyncPlan` 和 `*_ids.h` 宏。状态码路径不规划读取器。 |
 | [可选 Host 服务](https://github.com/Ceytrain/ViewKiln-Runtime/blob/main/hosts/vk_json.h) | 从任意大小的片段匹配解码后的根键，保留最后一次命中，检查整个正文。仅在干净的 EOF 后交付成功。 |
 | [Runtime](https://github.com/Ceytrain/ViewKiln-Runtime/blob/main/include/viewkiln/vm/vk_async.h) | 沿用现有票号、等待点、队列、组件撤销、应用退出和回收确认。没有新增引擎状态或调度线程。 |

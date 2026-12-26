@@ -33,7 +33,7 @@ vk build --project coffee --format c
 
 ## 包内的格式名称
 
-`VKP1` 是应用容器的格式标识。包内可包含 `VKU1` 界面数据、`VKB1` 行为、`VKA2` 动画及 `VKC1` 控件数据。不同项目只需其中一部分。用 `vk inspect path/to/app.vkp` 查看实际包内容。格式细节在 CLI 仓的 `docs/protocol/`，机器读取的声明在 `protocol/schemas/`。
+一个 VKP 可以同时包含 VKU 界面、VKB 行为、VKA 动画和 VKC 控件。连续图形按需增加计算、场景、拓扑与图像数据。用 `vk inspect path/to/app.vkp` 查看内容。详见[数据契约](../protocol/README.md)与[机器可读的格式声明](../../protocol/schemas/README.md)。
 
 ## 接上设备后
 

@@ -2,8 +2,12 @@
 
 跨语言格式和属性约定。调整格式时同步生成受影响的声明，运行 vk abi --check。
 
-[property.json](property.json) · [uib1.json](uib1.json) · [viewkiln.d.ts](viewkiln.d.ts) · [vkb1.json](vkb1.json)
+[formats.json](formats.json) 定义协议标记与版本映射。使用逻辑名称引用分段，通过同一张表生成 Rust 和 C 常量。
+
+[property.json](property.json) · [vku.json](vku.json) · [viewkiln.d.ts](viewkiln.d.ts) · [vkb.json](vkb.json)
 
 [上级目录](../../README.md)
 
-[host-layout.json](host-layout.json) 记录独立于应用工作区的可选 Host 结构大小。调整时按JSON 复验 (`ViewKiln/docs/architecture/json-stream.md`)核对编译器生成的预算和目标 C 类型。
+[host-layout.json](host-layout.json) 记录 Host 结构和可选连续图形实例的 ABI 尺寸。场景实例在应用工作区内，按需预留。修改时核对目标 C 类型与编译器预算。
+
+VKB 的 UNIT_BYTE 指令读取栈顶有符号整数，将它按正整数立即数归一化到 0 至 255，越界夹紧，正中间向上取整。设备用 appFormats 声明 VKB1.unitByte。旧包读取方式不变，未声明该能力的设备不能直接推送含此指令的包。effectId 的 1 至 8 由普通行为层解释，9 仅供连续场景使用。

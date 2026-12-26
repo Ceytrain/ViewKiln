@@ -2,7 +2,7 @@
 
 VKB1 是 JS/TS 行为编译器和组件执行器之间的二进制契约。HTML/CSS 的布局仍使用独立的 v0.4 `.uib` 产物。执行器把行为绑定到已挂载的组件子树，使用 GUI 属性接口更新节点。字符、像素格式、图形加速驱动和后端回调的 ABI 由各自的接口定义。
 
-[VKB1 格式表](../../protocol/schemas/vkb1.json)定义记录布局、指令编号、栈效果、容量和事件载荷。[组件属性表](../../protocol/schemas/property.json)定义属性编号、类型、值域、存储归属和语言名称。行为编译器读取两份定义。以下命令生成设备端 C 头文件和开发端 TypeScript 声明。
+[VKB1 格式表](../../protocol/schemas/vkb.json)定义记录布局、指令编号、栈效果、容量和事件载荷。[组件属性表](../../protocol/schemas/property.json)定义属性编号、类型、值域、存储归属和语言名称。行为编译器读取两份定义。以下命令生成设备端 C 头文件和开发端 TypeScript 声明。
 
 ```text
 vk abi --regen
@@ -36,6 +36,10 @@ vk abi --check
 | `CAPTURE` 17、`OUTCOME` 18、`RESULT` 19 | 恢复时分别压入本次捕获、结果类别和结果值，均占一个栈项。脱离恢复帧执行会失败 |
 
 等待和恢复不能写在提交处理器内。应用在生效时接管端口，退出时先使在途任务失效。24 B 是本版 Host 单槽的 RAM 约定。详见移植、队列与生命周期 (`ViewKiln/docs/architecture/async-execution.md`)。
+
+## 可选算子
+
+指令 20 `UNIT_BYTE` 消费一个有符号整数，以正整数立即数为分母，归一化到 0–255，越界夹紧，半整数向上取整。设备须声明 `VKB1.unitByte`。效果 9 只能调用已验证的连续计算块，普通包不需要该执行器。
 
 ## 执行约定
 
