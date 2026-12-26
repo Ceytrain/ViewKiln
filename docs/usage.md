@@ -115,7 +115,13 @@ vk init --dir my-app
 vk dev --project my-app
 ```
 
-The CLI looks for a single `App.tsx`, `App.jsx` or `App.vue` in `src/` or the project root. To select a different component, use `vk init --dir my-app --entry src/Panel.vue` on first setup. Edit `entry` in the config later. The compiler follows supported imports from that component. Browser bootstrap code and Vite plugins run only in your Web build.
+The CLI looks for a single `App.tsx`, `App.jsx` or `App.vue` in `src/` or the project root. To select a different component, use `vk init --dir my-app --entry src/Panel.vue` on first setup. Edit `entry` in the config later. The compiler follows supported imports from that component. Ordinary builds do not run browser bootstrap code or Vite plugins.
+
+### Optional continuous SVG capture
+
+For a supported local controller that schedules frames and updates SVG attributes, the native CLI uses the project's Vite build and Chromium. This runs project code and plugins with your account permissions. Inspect the project and its dependencies first. Set `VK_TRUST_PROJECT` to the absolute path of that one trusted project for the build process only. Install `esbuild@0.25` and `playwright-core@1.61.1` as project development dependencies if missing. Point `CHROME` at a locally installed Chromium executable. Run the usual `vk build --strict` command.
+
+Capture requires a single statically identified controller and a fixed viewport. Unsupported effects and unresolved dependencies fail compilation. Devices need the optional continuous drawing kernels. Ordinary UI and bounded numeric bindings do not require capture or a browser. The workspace report lists the base arena and the threshold for an optional item index. Extra memory changes redraw strategy without changing the application.
 
 Both starters are Vite projects. With your own Node.js and npm, run `npm install` inside a new project, then `npm run dev` or `npm run build`. Vite writes to `dist/`. ViewKiln writes to `dist-vk/` and works before npm install. If your Web build already uses `dist-vk/`, choose a separate `outDir` in `viewkiln.config.json`.
 

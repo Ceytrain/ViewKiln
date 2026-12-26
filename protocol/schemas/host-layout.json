@@ -1,5 +1,6 @@
 {
   "scene": {"type":"struct vk_graph", "armM7":428, "xtensa32":428, "win64":592},
+  "frameIndex": {"type":"GraphFrame", "armM7":52, "xtensa32":52, "win64":96},
   "jsonStream": {
     "type": "vk_json_stream_t",
     "armM7": 344,
