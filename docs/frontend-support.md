@@ -1,17 +1,16 @@
 # Frontend support in Preview 1
 
-## 0.4.5 RC1 migration
+## Upgrading to 0.4.5
 
-This candidate is unpublished. Use the [offline installation](start.md#install-the-cli). The table below records the previous release. It is not a blanket compatibility claim for the candidate.
+Install [@viewkiln/cli 0.4.5](https://www.npmjs.com/package/@viewkiln/cli/v/0.4.5) with its matching native package. Run `vk --version` and `vk doctor`. Keep the last working firmware, application and toolchain together.
 
-- Rebuild firmware and C consumers with the matching headers and Runtime. The resident behavior layout changed. Retain the previous SDK with its application for rollback.
-- The VKP container stays the same. Check the target's [behavior capabilities](protocol/behavior-vkb1.md) before loading a new package. Only applications emitting the new instructions need the respective capabilities. An older Runtime can reject a new BLOOM package.
-- For supported elapsed-time expressions, the sample interval must stay strictly below 2³¹ ms. The Host supplies monotonic time. Periodic callbacks still coalesce. Recheck pause, resume and a multi-second gap.
-- Recheck the inline SVG path, opacity and root sibling cases below when migrating. Public CLI builds omit Studio and MCP. Use `vk dev` for local preview.
+1. Rebuild all C consumers with the matching [Runtime](https://github.com/Ceytrain/ViewKiln-Runtime/tree/c42d91f275e35dd626ad81296c75a0f629bd26a7) and headers. The in-memory behavior layout changed. Do not mix old objects and new headers.
+2. Update the firmware first. Save its current device description and build with `vk build --project brew --target board/vk.device.json --strict` using your own paths. The VKP container is unchanged. Applications can require [VKB.mulDiv or VKB.clockMs](protocol/behavior-vkb1.md). Older targets can reject a newly compiled BLOOM or UMBRA. Keep using the previous tools and application if you cannot upgrade the target.
+3. Deploy only the output of a successful build. A failed build can leave older files in place. To roll back, stop the new application and restore the matching firmware and application together. Changing the CLI alone does not change a device.
 
-## Published baseline
+## Frontend support
 
-**Applies to [`@viewkiln/cli@0.4.4`](https://www.npmjs.com/package/@viewkiln/cli/v/0.4.4) and its bundled [C Runtime](https://github.com/Ceytrain/ViewKiln-Runtime/tree/0e3aa449c20c8a8170ee5db207bea7a02fd6390d).** [Quick start](start.md) · [Demos](demos.md) · [中文写法与限制](web-standards.md)
+[Quick start](start.md) · [Demos](demos.md) · [中文写法与限制](web-standards.md)
 
 Start with the interaction your product needs. A volume slider is a good fit. A timer that must stay accurate across sleep needs a time source in firmware. An npm component that opens a portal needs a separate compatibility check.
 
@@ -21,7 +20,7 @@ Start with the interaction your product needs. A volume slider is a good fit. A 
 
 | Grade | What you can rely on |
 | --- | --- |
-| **Verified** | The specific example below was exercised in the 0.4.4 desktop preview or C Runtime. Board performance and wiring still need a device check. |
+| **Verified** | The specific example below was exercised in the desktop preview or C Runtime. Board performance and wiring still need a device check. |
 | **Conditional** | Use the stated subset or supply the required firmware capability. Test your actual input and output. |
 | **Approximate** | A build can succeed with a visual difference, omitted behavior or timing error. |
 | **Unsupported** | The named case is rejected, can stall, or lacks an execution path. The table distinguishes these outcomes. |
@@ -32,7 +31,7 @@ Start with the interaction your product needs. A volume slider is a good fit. A 
 | Static HTML and CSS | Verified | A fixed 800 × 480 `main` with a 50% width child and solid backgrounds rendered in the preview. Use local stylesheets and assets. |
 | React or Vue controls | Verified | The [React](../templates/web-react/src/components/LiquidSlider.tsx) and [Vue](../templates/web-vue/src/components/LiquidSlider.vue) starters use controlled `value` + `onChange` and `v-model.number`. Sunset toggles and Display changes from 78 to 16 to 80 in the same test. |
 | Tap, pause and drag | Verified | In BLOOM, select two cups, start, pause, drag the progress bar and resume. This checks input and visual feedback. See the timing limit below. |
-| State-driven display | Verified | In both LUMEN variants, change brightness, tap Sunset, then toggle power. The number responds to the slider. The light uses discrete layer thresholds. Compare the [React](https://github.com/Ceytrain/ViewKiln-Demos/blob/b7ae751a7932ddf98e05083312b1811ad408a60b/lumen-react/src/App.tsx) and [Vue](https://github.com/Ceytrain/ViewKiln-Demos/blob/b7ae751a7932ddf98e05083312b1811ad408a60b/lumen-vue/src/App.vue) versions. |
+| State-driven display | Verified | In both LUMEN variants, change brightness, tap Sunset, then toggle power. The number responds to the slider. The light uses discrete layer thresholds. Compare the [React](https://github.com/Ceytrain/ViewKiln-Demos/blob/bd00ebcdf979c0f8c9e5093c545b276004dfefa2/lumen-react/src/App.tsx) and [Vue](https://github.com/Ceytrain/ViewKiln-Demos/blob/bd00ebcdf979c0f8c9e5093c545b276004dfefa2/lumen-vue/src/App.vue) versions. |
 | Flex, Grid and responsive sizing | Conditional | Use bounded tracks and dimensions. Test narrow and wide views, wrapping and hit targets. A fixed build targets one viewport. [Viewport rules](architecture/viewport.md) · [CSS subset](web-standards.md) |
 | Forms and text | Conditional | Try a boolean checkbox, a short single-select list with static options or a bounded text field. Check disabled state, focus, reset, edited length and glyph coverage. IME composition and browser form navigation are unverified. |
 | Live readings and commands | Conditional | Register a command such as `relay.set` in firmware. Render the confirmed reading from the device. Check the offline description and repeat on hardware. [Device data](DEVICE-DATA.md) |
@@ -44,23 +43,23 @@ Start with the interaction your product needs. A volume slider is a good fit. A 
 | General browser execution | Unsupported | Firmware has no general DOM or arbitrary JS environment. Move non-UI services to the Host and expose only the data and commands the UI needs. |
 | Stock third-party packages | Unverified | A local component rendering successfully does not establish compatibility for stock shadcn/ui, Radix, Motion or Anime.js. Test the original component, including focus, dismissal, cleanup and repeated use. |
 
-## Known 0.4.4 pitfalls
+## Changes from 0.4.4 and remaining limits
 
-| Symptom | What to do |
+| Area | What to check in 0.4.5 |
 | --- | --- |
-| **Approximate timing.** On a four-second gap between updates, BLOOM can advance by only one second. Pausing can also discard a fraction of a second. | Keep elapsed time in firmware using a monotonic clock. Publish the measured value. Use callbacks to refresh the display. Test a long gap and a pause between ticks. |
-| **Unsupported SVG shorthand.** An inline monochrome path containing a relative smooth quadratic `t` can stall compilation, even with one pair of coordinates. | Expand the reflected control point and use explicit `Q` segments. For example, use `M0 20 Q10 0 20 20 Q30 40 40 20`. This issue concerns the inline path parser. |
-| **Rejected expression.** React and Vue reject `opacity: level / 100`. The error can mention width or display. | Use fixed opacity on a layer. Toggle its visibility with conditional `display` if a discrete effect is acceptable. |
-| **Approximate opacity.** A conditional fractional opacity such as `level > 0 ? 0.58 : 0` can darken after a change, even when the condition stays true. | Give a fixed-opacity child a separate visibility wrapper. Check the same region before and after 72 → 73 → 72 with other motion stopped. |
-| **Layout risk.** Multiple absolutely positioned siblings at the document root may disappear. | Use a single positioned parent with explicit bounds. Check every sibling and its hit area. |
-| **Unavailable tools.** Help can list `studio` and `mcp`. The required companion is absent from this release. | Use `vk dev` and its preview tools. A successful `vk doctor` checks the packaged CLI assets. |
+| Elapsed time | Rebuild the app to use the new clock support. Supported elapsed-time expressions use monotonic Host time. Keep consecutive active readings less than 2³¹ ms apart. Ordinary overdue callbacks still coalesce. Test a pause, resume and a long gap. |
+| SVG | Inline relative smooth quadratic `t` paths compile in the tested cases. Animated stroke offsets are still omitted. |
+| Opacity | React and Vue support the tested bounded `level / 100` projection. Recheck fractional opacity after a round trip such as 72 → 73 → 72. Arbitrary JavaScript is outside the supported subset. |
+| Root siblings | Positioned siblings can share a page. Check the hit areas of every control at the target viewport. |
+| Motion | If a required motion observation fails, restore the project lockfile and run `npm ci` in the project. Correct the first reported import error, then rebuild. Explicit `--no-strict` can use approximate timing or geometry. Use `vk motion` for named tracks and `vk build` for page bindings and layout. |
+| Preview | Use `vk dev` for package preview. Firmware services such as the Tempo timer need their Host implementation. The public CLI does not ship Studio or MCP. |
 
 ## Check your project
 
 With Node.js 22.13 or newer, try the following in an empty directory.
 
 ```sh
-npm install -DE @viewkiln/cli@0.4.4
+npm install -DE @viewkiln/cli@0.4.5
 npm exec -- vk new panel --template react
 npm exec -- vk build --project panel --strict
 npm exec -- vk dev --project panel

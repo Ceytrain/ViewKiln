@@ -4,7 +4,7 @@
 
 ## Install the CLI
 
-**0.4.5 RC1 · unpublished.** Registry commands below apply after release. For offline checks, install both matching tarballs in an empty project with `npm install --offline --ignore-scripts --no-audit --no-fund --no-save <entry.tgz> <native.tgz>`. Run the local `node_modules/.bin/vk` (`vk.cmd` on Windows) and check for `vk 0.4.5`.
+Use matching CLI and native package versions. For existing devices, [check firmware compatibility](frontend-support.md#upgrading-to-045) before replacing an application.
 
 You can [try the playground](https://viewkiln.com/) without installing anything. For local development, use the `vk` command. If it is already on PATH, skip to the version check.
 

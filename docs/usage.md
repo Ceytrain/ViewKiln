@@ -4,7 +4,7 @@
 
 ## Install the command
 
-**0.4.5 RC1 · unpublished.** Registry commands below apply after release. For offline checks, install both matching tarballs in an empty project with `npm install --offline --ignore-scripts --no-audit --no-fund --no-save <entry.tgz> <native.tgz>`. Run the local `node_modules/.bin/vk` (`vk.cmd` on Windows) and check for `vk 0.4.5`.
+Use matching CLI and native package versions. For existing devices, [check firmware compatibility](frontend-support.md#upgrading-to-045) before replacing an application.
 
 Use Node.js 22.13 or newer. The npm entry is `@viewkiln/cli` and its command is `vk`. The [official tools](licensing.md) are free for commercial development. Keep the installed package and dependencies for offline builds.
 

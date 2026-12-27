@@ -27,8 +27,7 @@
 想直接体验上图中的咖啡计时器？使用本机 Node.js 和 npm 安装这个示例的依赖。
 
 ```sh
-# 0.4.5 RC1 尚未发布，离线验收见 start.md。以下安装命令供发布后使用。
-npm install -g @viewkiln/cli
+npm install -g @viewkiln/cli@0.4.5
 vk new brew --demo bloom
 cd brew
 npm ci
