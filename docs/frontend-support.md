@@ -43,6 +43,10 @@ Start with the interaction your product needs. A volume slider is a good fit. A 
 | General browser execution | Unsupported | Firmware has no general DOM or arbitrary JS environment. Move non-UI services to the Host and expose only the data and commands the UI needs. |
 | Stock third-party packages | Unverified | A local component rendering successfully does not establish compatibility for stock shadcn/ui, Radix, Motion or Anime.js. Test the original component, including focus, dismissal, cleanup and repeated use. |
 
+## Known 0.4.4 pitfalls
+
+With 0.4.4, BLOOM can lose elapsed time after a long gap or a pause. An inline SVG path containing a relative smooth quadratic `t` can stall compilation. Opacity changes can darken a layer twice, and positioned siblings at the root can disappear. Older CLI help also lists companion commands that the public package cannot run. See the [0.4.4 support table](https://github.com/Ceytrain/ViewKiln/blob/a6da162d1b5ead95abd6a283613a28127dd93ccc/docs/frontend-support.md#known-044-pitfalls) for workarounds if you need to stay on that version.
+
 ## Changes from 0.4.4 and remaining limits
 
 | Area | What to check in 0.4.5 |
