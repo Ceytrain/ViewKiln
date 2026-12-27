@@ -27,3 +27,7 @@ You may keep them in copies of this documentation and use them to refer
 accurately to the project. Describe compatibility without suggesting an
 official product, certification or endorsement. Third-party marks belong
 to their respective owners.
+
+## Archived CLI 0.4.4
+
+If you keep an offline copy of @viewkiln/cli 0.4.4, keep these [supplementary third-party notices](ViewKiln-CLI-0.4.4-NOTICE-addendum.txt) with its original notices. Version 0.4.5 includes the updated notices in the package.
