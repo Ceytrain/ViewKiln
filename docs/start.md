@@ -1,6 +1,6 @@
 # From a project to a display
 
-[Home](../README.md) · [Demos](demos.md) · [中文指南](README.md) · [Build the SDK](CONTRIBUTING.md)
+[Home](../README.md) · [Frontend support](frontend-support.md) · [Demos](demos.md) · [中文指南](README.md) · [Build the SDK](CONTRIBUTING.md)
 
 ## Install the CLI
 
@@ -74,7 +74,7 @@ In `ports/generic/example/main.c`, connect `vk_board_present` to your RGB565 dis
 
 | Question | What to check |
 | --- | --- |
-| Can I use my complete Web app? | The compiler accepts supported HTML, CSS and UI behavior from React and Vue entries. Browser APIs, arbitrary JavaScript and third-party components need individual checks. See the [Web compatibility table in Chinese](web-standards.md). |
+| Can I use my complete Web app? | The compiler accepts supported HTML, CSS and UI behavior from React and Vue entries. Browser APIs, arbitrary JavaScript and third-party components need individual checks. Check [verified examples and known limitations](frontend-support.md) before migrating. |
 | Can I display arbitrary incoming text? | Glyphs are prepared at build time. Plan the characters needed by dynamic fields and test missing glyphs with the actual font. |
 | Does preview speed predict panel FPS? | The browser reports local paints. Measure the device's display transfers, frame intervals and input latency separately. |
 | Can I update a UI without flashing firmware? | A compatible Host must accept replacement packages and expose the required capabilities. Embedded headers require a firmware rebuild. |

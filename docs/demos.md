@@ -29,7 +29,7 @@ vk dev
 
 ## Compare the two previews
 
-In the project, `npm run dev` runs the browser entry. `vk dev` compiles the device entry and displays its package. The two can differ. For example, BLOOM reports approximate animation timings, skips an unsupported SVG stroke animation and requires a target audio capability for sound. Inspect the build diagnostics before comparing devices.
+In the project, `npm run dev` runs the browser entry. `vk dev` compiles the device entry and displays its package. The two can differ. For example, BLOOM reports approximate animation timings, skips an unsupported SVG stroke animation and requires a target audio capability for sound. In 0.4.4, a long delay between updates can also make the timer lag. See [known limitations and workarounds](frontend-support.md).
 
 Run `vk build` to write the application to `dist-vk/`. A successful build still leaves display timing, hardware input and any unchecked device capabilities to verify. [Check a target](start.md#check-a-target).
 

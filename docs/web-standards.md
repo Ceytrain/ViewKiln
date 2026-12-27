@@ -1,5 +1,7 @@
 # 用标准 HTML 和 CSS 写设备页面
 
+先查 [Preview 1 支持分级与已知问题](frontend-support.md)，尤其是动态透明度、SVG 曲线和计时。下表按语义列出已覆盖的写法与边界。
+
 从一个 HTML 页面开始，先确认元素、样式和交互是否在支持范围内，再决定如何组织布局。默认按目标屏幕计算尺寸。需要同一份应用包覆盖多种尺寸时，请查看[可选视口范围](architecture/viewport.md)。
 
 [React 与 Vue 工程](WEB-FRONTEND.md) · [设备数据与命令](DEVICE-DATA.md)

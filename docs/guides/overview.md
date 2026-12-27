@@ -20,7 +20,7 @@ Solid green shows existing paths. Dashed purple marks proposals. The eight pages
 
 | Layer | What works today | Limits and integration work |
 |---|---|---|
-| Project tools | CLI and Studio share the Web build path. Local Web builds use Node.js. Studio can preview builds and inspect a connected device. | Studio is separate from Core. Offline checks use the saved command and property lists. |
+| Project tools | Use Node.js and `vk dev` to preview the compiled project. | Check the [0.4.4 support table](../frontend-support.md) and compare device requirements with a saved description. |
 | [Web sources and components](../WEB-FRONTEND.md) | Multi-file React and Vue 3 projects can use local components, JS/TS imports, CSS and images. Web projects need no `.vk` file. | The build reads the component entry and skips Vite plugins. Check library and browser API coverage. |
 | [Compiler and bundle](../ARCHITECTURE.md) | Rust computes [fixed or viewport-dependent layout](../architecture/viewport.md), prepares glyphs and images, compiles actions and motion, and checks configured budgets. | Dynamic text needs the right glyphs. New bundle features may require a firmware rebuild. |
 | [Device data and control](#device-data-and-control) | Firmware modules export commands, typed properties and input sources. The compiler binds named reads to display slots. | Explicit action mappings and confirmed output feedback are [planned](../DEVICE-DATA.md#一次交互的四种角色). |
@@ -34,7 +34,7 @@ A settings screen may need to read a server's status and scan for nearby Wi-Fi n
 
 **Optional host capabilities** · An ESP-IDF build can include system readings and touch independently. The engine derives hover, press and focus from native events. [Network and MQTT](../WEB-PLATFORM.md#viewkiln-预置能力目录) remain proposals. Portability on NuttX, RT-Thread and Zephyr requires separate verification.
 
-**Current boundary** · Controlled [async operations](../architecture/async-execution.md) and [bounded JSON extraction](../architecture/json-stream.md) use an injected Host service. Live HTTP is still outside this verification. A browser running the original page, Studio loading a preview and Wi-Fi deployment each exercise different paths. None establishes that a deployed bundle can make HTTP requests.
+**Current boundary** · Controlled [async operations](../architecture/async-execution.md) and [bounded JSON extraction](../architecture/json-stream.md) use an injected Host service. Live HTTP is still outside this verification. A browser running the original page, a local CLI preview and Wi-Fi deployment each exercise different paths. None establishes that a deployed bundle can make HTTP requests.
 
 [Web API and device paths](../architecture/Web-Standards.png) · [Platform options](../architecture/Capabilities.png) · Coverage and gaps
 
@@ -44,7 +44,7 @@ Consider a panel with a voltage readout and a relay button. The command and the 
 
 | When | What happens |
 |---|---|
-| During development | Firmware registers commands with [`vk_host_cap_t`](https://github.com/Ceytrain/ViewKiln-Runtime/blob/main/include/viewkiln/workspace/vk_device.h). Studio or `vk device info --port COM3 --out .` can save `vk.device.json`. The compiler checks named calls against it. Refresh the file when firmware commands change. |
+| During development | Firmware registers commands with [`vk_host_cap_t`](https://github.com/Ceytrain/ViewKiln-Runtime/blob/main/include/viewkiln/workspace/vk_device.h). `vk device info --port COM3 --out .` can save `vk.device.json`. The compiler checks named calls against it. Refresh the file when firmware commands change. |
 | On a button press | A call such as `emit("relay.set", 1)` reaches the local C callback if the firmware registered that command. Commands take no argument, a boolean or a signed 32-bit integer. A deployed panel can operate without a PC. |
 | On a new reading or confirmed state change | Firmware samples the ADC or reads the relay state. It updates a matching `DeviceMetric` through [`vk_app_set_value_by_name` or `vk_app_set_text_by_name`](https://github.com/Ceytrain/ViewKiln-Runtime/blob/main/include/viewkiln/workspace/vk_app.h). A rejected request should leave the displayed state at the last confirmed value. |
 
