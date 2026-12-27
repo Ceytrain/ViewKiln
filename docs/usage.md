@@ -27,7 +27,7 @@ Run `vk` from your working directory to open the interactive guide. Use Up and D
 - **`vk new`** guides you through an interface, a firmware starter, both, or a Demo. Only installed variants appear. Review the equivalent command before creation. Preview locally without choosing a board or supply an offline profile for one session.
 - **`vk init`** shows proposed changes before attaching an existing project. Start in a Web or native project, at the common parent of two projects, or inside standalone firmware to link a sibling interface. Check the suggested platform. Detection reads filenames and a CMake excerpt without running CMake.
 
-Opening the menu never installs packages, starts device discovery or flashes firmware. A live preview replaces the running UI in RAM and needs a development Host. Studio appears when its companion executable is present in the installation.
+Opening the menu never installs packages, starts device discovery or flashes firmware. A live preview replaces the running UI in RAM and needs a development Host. Use `vk dev` for preview. In 0.4.4, help also lists `studio` and `mcp`, which require a companion missing from the npm release. See [Preview 1 limitations](frontend-support.md).
 
 ## Automation
 

@@ -11,6 +11,7 @@
   <a href="https://viewkiln.com/">Playground</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="docs/demos.md">Demos</a> ·
+  <a href="docs/frontend-support.md">Frontend support</a> ·
   <a href="docs/guides/overview.md">How it works</a> ·
   <a href="docs/CONTRIBUTING.md">Build the SDK</a> ·
   <a href="docs/README.md">中文文档</a>

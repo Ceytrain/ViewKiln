@@ -1,6 +1,6 @@
 # Web 工程的编译边界
 
-按应用所用的语义核对支持范围。
+使用 npm 0.4.4 时，先看[前端支持分级、已知问题与替代写法](frontend-support.md)。下文的历史实验和设计约束按各自的验证范围阅读。
 
 ## 从工程到设备
 
@@ -63,7 +63,7 @@ vk dev --project panel
 vk dev --project panel --device
 ```
 
-- `vk dev` 和桌面 Studio Daemon 复用 `vk-cli` 库内的 `BuildSession`、`ProjectWatch` 和输入指纹。每个进程分别持有自己的会话。连续构建复用编译缓存和 Web 适配器进程，工程文件按请求重新读取。设置环境变量 `VK_BUILD_TIMINGS=1` 可分看前端准备和编译耗时。普通 `vk build` 仍可独立运行。
+- `vk dev` 使用 CLI 内置的编译会话与文件监听。连续构建复用编译缓存和 Web 适配器进程，工程文件按请求重新读取。设置环境变量 `VK_BUILD_TIMINGS=1` 可分看前端准备和编译耗时。普通 `vk build` 仍可独立运行。
 - 监听以文件系统事件唤醒，合并约 45 ms 内的连续写入，启动监听失败时退回轮询。内容指纹遍历工程，跳过 `.git`、`.viewkiln`、`node_modules`、`build` 和配置的输出目录。源码与手工维护的资源请放在这些目录之外。目录符号链接不递归。旧版 React/Vue 模板也通过随预览 SDK 提供的 Node 服务读取已构建的包，源码环境需要 Node 和预览 WASM。
 - 两条路径都监听工程源码、资源与配置，跳过依赖和生成目录。编译失败时保留上一次成功预览，修复即重编。包相同跳过重挂，换包会重置应用状态。开发预览内联资源，发布前用 `vk build` 按工程目标重新构建。
 - 实机须经 VKDP1 声明 `devMode: true`。实机描述在内存中覆盖本地设备快照，保留本地采样策略。固定布局采用设备尺寸，自适应工程保留参考尺寸并检查视口范围。非零 `maxBundleBytes` 用于发送前检查。接收区装得下仍可能在分配工作区、绑定或显示时失败。
@@ -229,7 +229,7 @@ React 和 Vue 3 可用 [useDeviceValue](DEVICE-DATA.md#让读数参与计算) �
 
 ## 发行边界
 
-先按[构建指南](start.md#install-the-cli)准备 `vk`、Node.js 和 Web 适配器。`vk dev` 还需要预览 Runtime。仅开发 UI 时可以跳过固件 SDK 的准备步骤。
+按[构建指南](start.md#install-the-cli)准备 Node.js 和 `@viewkiln/cli`。npm 包已包含 Web 适配器和预览 Runtime。仅开发 UI 时无需另行安装固件 SDK。
 
 使用 `vk doctor` 检查本地环境。CLI 编译有文字的项目时会报告缺失的必需字体及路径。字体存在仍需核对目标字符覆盖范围。
 
