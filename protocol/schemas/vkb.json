@@ -92,6 +92,7 @@
     {"id": 18, "name": "OUTCOME", "operands": "none", "pop": 0, "push": 1},
     {"id": 19, "name": "RESULT", "operands": "none", "pop": 0, "push": 1},
     {"id": 20, "name": "UNIT_BYTE", "operands": "literal", "pop": 1, "push": 1, "description": "Round 255 * clamp(x / positive_i32_immediate, 0, 1), half up. Requires VKB1.unitByte."},
-    {"id": 21, "name": "MUL_DIV", "operands": "literal", "pop": 2, "push": 1, "description": "Round x*y/positive_i32_immediate to nearest signed i32, ties toward positive infinity. Reject overflow. Requires VKB1.mulDiv."}
+    {"id": 21, "name": "MUL_DIV", "operands": "literal", "pop": 2, "push": 1, "description": "Round x*y/positive_i32_immediate to nearest signed i32, ties toward positive infinity. Reject overflow. Requires VKB1.mulDiv."},
+    {"id": 22, "name": "CLOCK_MS", "operands": "none", "pop": 0, "push": 1, "description": "Read monotonic milliseconds since the first app timestamp modulo 2^31, zero during activation. The interval between consecutive active samples must be strictly less than 2^31 ms. Requires VKB1.clockMs."}
   ]
 }

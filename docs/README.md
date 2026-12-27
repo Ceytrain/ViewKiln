@@ -27,6 +27,7 @@
 想直接体验上图中的咖啡计时器？使用本机 Node.js 和 npm 安装这个示例的依赖。
 
 ```sh
+# 0.4.5 RC1 尚未发布，离线验收见 start.md。以下安装命令供发布后使用。
 npm install -g @viewkiln/cli
 vk new brew --demo bloom
 cd brew
@@ -60,7 +61,7 @@ vk dev --project panel
 
 | 你想知道 | 文档 |
 | --- | --- |
-| 现有页面能用哪些特性 | [0.4.4 支持分级与已知问题](frontend-support.md) · [Web 标准对照](web-standards.md) · [编译边界](WEB-FRONTEND.md) · [响应式布局](architecture/viewport.md) |
+| 现有页面能用哪些特性 | [0.4.5 迁移与 0.4.4 支持分级](frontend-support.md) · [Web 标准对照](web-standards.md) · [编译边界](WEB-FRONTEND.md) · [响应式布局](architecture/viewport.md) |
 | 如何与固件协作 | [设备声明与绑定](DEVICE-DATA.md) · [平台服务设计与可选能力](WEB-PLATFORM.md) |
 | 板上的资源够不够 | [应用与设备兼容性](architecture/package-requirements.md) · [工作区](architecture/workspace.md) · [外部存储](architecture/memory-supply.md) |
 | 运行时怎样处理输入和时间 | [应用生命周期](architecture/app-activation.md) · [计时与调度](architecture/runtime-timers.md) · [执行机制索引](architecture/README.md) |

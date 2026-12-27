@@ -25,6 +25,8 @@ The Runtime and examples are open source. The [official compiler and CLI](docs/l
 
 ## Quick start
 
+**Unpublished candidate.** See the [offline installation instructions](docs/start.md#install-the-cli). Registry commands below apply after release.
+
 Try **BLOOM**, the coffee timer in the middle. [Explore it online](https://viewkiln.com/?demo=bloom) or run it locally with [the CLI](docs/start.md#install-the-cli) (`@viewkiln/cli`), Node.js and npm. No board required.
 
 ```sh
@@ -57,6 +59,6 @@ From the UI project, choose the path that matches your firmware.
 
 A compatible development Host can receive UI changes over its existing connection. For a new board, start with the [C99 display example](docs/start.md#bring-up-a-display).
 
-**Preview 1 · CLI 0.4.4** supports a [subset of Web behavior](docs/start.md#preview-scope). Check your UI against the target device before shipping.
+**Preview 1 · CLI 0.4.5 RC1** supports a [subset of Web behavior](docs/start.md#preview-scope). Check your UI against the target device before shipping.
 
 [Developer guide](docs/start.md) · [Source map](docs/CONTRIBUTING.md#source-map) · [MIT license](LICENSE) · [Tools and brand terms](docs/licensing.md)

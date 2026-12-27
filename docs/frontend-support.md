@@ -1,5 +1,16 @@
 # Frontend support in Preview 1
 
+## 0.4.5 RC1 migration
+
+This candidate is unpublished. Use the [offline installation](start.md#install-the-cli). The table below records the previous release. It is not a blanket compatibility claim for the candidate.
+
+- Rebuild firmware and C consumers with the matching headers and Runtime. The resident behavior layout changed. Retain the previous SDK with its application for rollback.
+- The VKP container stays the same. Check the target's [behavior capabilities](protocol/behavior-vkb1.md) before loading a new package. Only applications emitting the new instructions need the respective capabilities. An older Runtime can reject a new BLOOM package.
+- For supported elapsed-time expressions, the sample interval must stay strictly below 2³¹ ms. The Host supplies monotonic time. Periodic callbacks still coalesce. Recheck pause, resume and a multi-second gap.
+- Recheck the inline SVG path, opacity and root sibling cases below when migrating. Public CLI builds omit Studio and MCP. Use `vk dev` for local preview.
+
+## Published baseline
+
 **Applies to [`@viewkiln/cli@0.4.4`](https://www.npmjs.com/package/@viewkiln/cli/v/0.4.4) and its bundled [C Runtime](https://github.com/Ceytrain/ViewKiln-Runtime/tree/0e3aa449c20c8a8170ee5db207bea7a02fd6390d).** [Quick start](start.md) · [Demos](demos.md) · [中文写法与限制](web-standards.md)
 
 Start with the interaction your product needs. A volume slider is a good fit. A timer that must stay accurate across sleep needs a time source in firmware. An npm component that opens a portal needs a separate compatibility check.

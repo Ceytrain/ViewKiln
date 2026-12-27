@@ -4,14 +4,16 @@
 
 ## Install the command
 
+**0.4.5 RC1 · unpublished.** Registry commands below apply after release. For offline checks, install both matching tarballs in an empty project with `npm install --offline --ignore-scripts --no-audit --no-fund --no-save <entry.tgz> <native.tgz>`. Run the local `node_modules/.bin/vk` (`vk.cmd` on Windows) and check for `vk 0.4.5`.
+
 Use Node.js 22.13 or newer. The npm entry is `@viewkiln/cli` and its command is `vk`. The [official tools](licensing.md) are free for commercial development. Keep the installed package and dependencies for offline builds.
 
 | Installation | Command |
 | --- | --- |
 | Use `vk` across projects | `npm install -g @viewkiln/cli` |
-| Try it once in an empty directory | `npm exec -- @viewkiln/cli@0.4.4 new brew --demo bloom` |
-| Pin a team project | `npm install -DE @viewkiln/cli@0.4.4` |
-| Pin a pnpm project | `pnpm add -DE @viewkiln/cli@0.4.4` |
+| Try it once in an empty directory | `npm exec -- @viewkiln/cli@0.4.5 new brew --demo bloom` |
+| Pin a team project | `npm install -DE @viewkiln/cli@0.4.5` |
+| Pin a pnpm project | `pnpm add -DE @viewkiln/cli@0.4.5` |
 
 In a project, commit the lockfile. Run `pnpm exec vk doctor` or add `"vk": "vk"` to the npm `scripts` object and use `npm run vk -- doctor`. Use the same prefix for `dev` and `build`. This keeps CI and teammates on the project version even if a different global command is installed.
 

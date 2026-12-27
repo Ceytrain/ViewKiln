@@ -20,7 +20,7 @@ Solid green shows existing paths. Dashed purple marks proposals. The eight pages
 
 | Layer | What works today | Limits and integration work |
 |---|---|---|
-| Project tools | Use Node.js and `vk dev` to preview the compiled project. | Check the [0.4.4 support table](../frontend-support.md) and compare device requirements with a saved description. |
+| Project tools | Use Node.js and `vk dev` to preview the compiled project. | Check the [migration notes and 0.4.4 support table](../frontend-support.md) and compare device requirements with a saved description. |
 | [Web sources and components](../WEB-FRONTEND.md) | Multi-file React and Vue 3 projects can use local components, JS/TS imports, CSS and images. Web projects need no `.vk` file. | The build reads the component entry and skips Vite plugins. Check library and browser API coverage. |
 | [Compiler and bundle](../ARCHITECTURE.md) | Rust computes [fixed or viewport-dependent layout](../architecture/viewport.md), prepares glyphs and images, compiles actions and motion, and checks configured budgets. | Dynamic text needs the right glyphs. New bundle features may require a firmware rebuild. |
 | [Device data and control](#device-data-and-control) | Firmware modules export commands, typed properties and input sources. The compiler binds named reads to display slots. | Explicit action mappings and confirmed output feedback are [planned](../DEVICE-DATA.md#一次交互的四种角色). |
