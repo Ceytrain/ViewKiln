@@ -7,6 +7,23 @@
     "minor": 4,
     "encoded": 4
   },
+  "scopedStates": {
+    "encoded": 196608,
+    "appFormat": "VKU1.scopedStates",
+    "extends": "VKU1.shadowMasks",
+    "section": 8,
+    "suffix": "ascending unique target records followed by u32 recordCount",
+    "record": ["u32 target", "u32 ancestor", "u32 state"],
+    "states": {"hover": 1, "focusWithin": 5}
+  },
+  "shadowMasks": {
+    "encoded": 131072,
+    "appFormat": "VKU1.shadowMasks",
+    "visualAssetShift": 8,
+    "foregroundBlur": {"shift": 1, "bits": 7, "maxSigmaPx": 64, "supportPx": "sigma ? 3*sigma-1 : 0"},
+    "orderedMaskAsset": 8,
+    "radialMaskAsset": 9
+  },
   "headerSize": 136,
   "sectionCount": 9,
   "limits": {

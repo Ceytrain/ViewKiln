@@ -35,7 +35,8 @@
     {"id": 31, "name": "HIDDEN", "ts": "hidden", "css": null, "kind": "scalar", "min": 0, "max": 1, "storage": "geometry"},
     {"id": 32, "name": "ROTATE_X", "ts": "rotateX", "css": null, "kind": "scalar", "min": -36000, "max": 36000, "storage": "paint"},
     {"id": 33, "name": "ROTATE_Y", "ts": "rotateY", "css": null, "kind": "scalar", "min": -36000, "max": 36000, "storage": "paint"},
-    {"id": 34, "name": "FRAME", "ts": "frame", "css": null, "kind": "scalar", "min": 0, "max": 65535, "storage": "paint", "reserved": true}
+    {"id": 34, "name": "FRAME", "ts": "frame", "css": null, "kind": "scalar", "min": 0, "max": 65535, "storage": "paint", "reserved": true},
+    {"id": 35, "name": "SHADOW_PROGRESS", "ts": null, "css": null, "kind": "scalar", "min": 0, "max": 4096, "storage": "paint"}
   ],
   "aliases": {
     "radius": [

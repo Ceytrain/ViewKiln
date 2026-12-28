@@ -4,9 +4,18 @@
 
 Install [@viewkiln/cli 0.4.5](https://www.npmjs.com/package/@viewkiln/cli/v/0.4.5) with its matching native package. Run `vk --version` and `vk doctor`. Keep the last working firmware, application and toolchain together.
 
-1. Rebuild all C consumers with the matching [Runtime](https://github.com/Ceytrain/ViewKiln-Runtime/tree/c42d91f275e35dd626ad81296c75a0f629bd26a7) and headers. The in-memory behavior layout changed. Do not mix old objects and new headers.
-2. Update the firmware first. Save its current device description and build with `vk build --project brew --target board/vk.device.json --strict` using your own paths. The VKP container is unchanged. Applications can require [VKB.mulDiv or VKB.clockMs](protocol/behavior-vkb1.md). Older targets can reject a newly compiled BLOOM or UMBRA. Keep using the previous tools and application if you cannot upgrade the target.
+1. Rebuild all C consumers with the matching [Runtime](https://github.com/Ceytrain/ViewKiln-Runtime/tree/89173bb3fcc335ce6b2d6a651374a9c4cf7d26ad) and headers. The in-memory behavior layout changed. Do not mix old objects and new headers.
+2. Update the firmware first. Export a fresh description from the upgraded target and build with `vk build --project brew --target board/vk.device.json --strict` using your own paths. The VKP container is unchanged. Applications can require [VKB.mulDiv or VKB.clockMs](protocol/behavior-vkb1.md). Older targets can reject a newly compiled BLOOM or UMBRA. Keep using the previous tools and application if you cannot upgrade the target.
 3. Deploy only the output of a successful build. A failed build can leave older files in place. To roll back, stop the new application and restore the matching firmware and application together. Changing the CLI alone does not change a device.
+
+### Check the target before deploying
+
+Read `appFormats` from the actual firmware. A new glass template can require `VKU1.shadowMasks`. BLOOM also needs `VKU1.scopedStates` for supported ancestor hover and focus-within styles. A compatible target must support every requirement of the package. Never add a capability to an old descriptor just to pass a build. Keep the previous package if the device cannot be upgraded.
+
+- **Existing projects.** Restore locked dependencies with `npm ci` when the project uses npm. Run a strict build. Resolve errors at the reported source location before deploying. Some styles that previously disappeared silently can now stop a build.
+- **Glass and opacity.** Test both the old package and a rebuild on the new Runtime. The blur sampling area and alpha handling changed. Glass interiors can look closer to the browser while the slider capsule and overlapping areas can differ more. Recompile to recover supported inset shadows missing from old packages.
+- **Tempo.** Rebuild the PC Host with the matching SDK and timer service. Back up the old project description and regenerate it from that Host before building. See the [native preview instructions](https://github.com/Ceytrain/ViewKiln-Demos/tree/cc498e7d8f75c55c441ce838696c2be8fdd770ad/tempo#native-preview). The old package ran on the new PC Host in our tests. Returning to the 0.4.4 Host can reproduce an existing failure when opening records.
+- **Memory.** Check package storage, workspace, compositing layers and stack separately. The default 256 KiB ESP32 transfer slot is too small for the bundled example builds. An embedded package running successfully does not establish hot-reload support.
 
 ## Frontend support
 
@@ -31,7 +40,7 @@ Start with the interaction your product needs. A volume slider is a good fit. A 
 | Static HTML and CSS | Verified | A fixed 800 × 480 `main` with a 50% width child and solid backgrounds rendered in the preview. Use local stylesheets and assets. |
 | React or Vue controls | Verified | The [React](../templates/web-react/src/components/LiquidSlider.tsx) and [Vue](../templates/web-vue/src/components/LiquidSlider.vue) starters use controlled `value` + `onChange` and `v-model.number`. Sunset toggles and Display changes from 78 to 16 to 80 in the same test. |
 | Tap, pause and drag | Verified | In BLOOM, select two cups, start, pause, drag the progress bar and resume. This checks input and visual feedback. See the timing limit below. |
-| State-driven display | Verified | In both LUMEN variants, change brightness, tap Sunset, then toggle power. The number responds to the slider. The light uses discrete layer thresholds. Compare the [React](https://github.com/Ceytrain/ViewKiln-Demos/blob/bd00ebcdf979c0f8c9e5093c545b276004dfefa2/lumen-react/src/App.tsx) and [Vue](https://github.com/Ceytrain/ViewKiln-Demos/blob/bd00ebcdf979c0f8c9e5093c545b276004dfefa2/lumen-vue/src/App.vue) versions. |
+| State-driven display | Verified | In both LUMEN variants, change brightness, tap Sunset, then toggle power. The number responds to the slider. The light uses discrete layer thresholds. Compare the [React](https://github.com/Ceytrain/ViewKiln-Demos/blob/cc498e7d8f75c55c441ce838696c2be8fdd770ad/lumen-react/src/App.tsx) and [Vue](https://github.com/Ceytrain/ViewKiln-Demos/blob/cc498e7d8f75c55c441ce838696c2be8fdd770ad/lumen-vue/src/App.vue) versions. |
 | Flex, Grid and responsive sizing | Conditional | Use bounded tracks and dimensions. Test narrow and wide views, wrapping and hit targets. A fixed build targets one viewport. [Viewport rules](architecture/viewport.md) · [CSS subset](web-standards.md) |
 | Forms and text | Conditional | Try a boolean checkbox, a short single-select list with static options or a bounded text field. Check disabled state, focus, reset, edited length and glyph coverage. IME composition and browser form navigation are unverified. |
 | Live readings and commands | Conditional | Register a command such as `relay.set` in firmware. Render the confirmed reading from the device. Check the offline description and repeat on hardware. [Device data](DEVICE-DATA.md) |
